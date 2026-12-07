@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -342,6 +343,26 @@ table.t tr.total td{ font-weight:700; border-top:1px solid var(--line); }
 }
 
 /* AFL build additions */
+/* Alternative layout (brief, ladder, channels) */
+.navg{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.5); margin:14px 12px 4px; }
+.kgrid{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:14px 0; } .kgrid.k3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.kc{ background:var(--card,#fff); border:1px solid var(--line,#e3e3e8); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:3px; }
+.kc span{ font-size:12.5px; color:var(--mute,#666); } .kc b{ font-size:22px; letter-spacing:-.01em; } .kc b.sm{ font-size:14px; font-weight:600; line-height:1.35; } .kc small{ font-size:12px; }
+.two{ display:grid; grid-template-columns:1.25fr 1fr; gap:14px; align-items:start; }
+.gbars{ display:flex; flex-direction:column; gap:8px; margin-top:12px; } .gb{ display:grid; grid-template-columns:42% 1fr 90px; align-items:center; gap:10px; font-size:13.5px; }
+.gb i{ height:10px; background:var(--line,#eee); border-radius:6px; position:relative; overflow:hidden; } .gb em{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; } .gb em.neg{ background:var(--bad,#c0392b); } .gb em.pos{ background:var(--good,#1e8e3e); } .gb b{ text-align:right; }
+.acard{ border:1px solid var(--line,#e3e3e8); border-left:3px solid var(--bad,#c0392b); border-radius:10px; padding:10px 12px; margin:8px 0; display:flex; flex-direction:column; gap:3px; } .acard span{ font-size:13px; } .acard small{ font-size:12px; color:var(--mute,#666); }
+.badge2{ display:inline-block; background:var(--bad,#c0392b); color:#fff; border-radius:10px; font-size:12px; padding:1px 8px; margin-left:6px; vertical-align:middle; }
+.mixrow{ display:flex; flex-direction:column; gap:6px; margin:10px 0; } .mixrow div{ display:grid; grid-template-columns:44% 1fr 52px; align-items:center; gap:8px; font-size:13px; } .mixrow i{ display:block; height:8px; background:var(--accent,#9E1B3C); border-radius:5px; } .mixrow b{ text-align:right; }
+.ladtools{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; } .btn{ border:1px solid var(--line,#ddd); background:var(--card,#fff); border-radius:8px; padding:7px 12px; font:inherit; cursor:pointer; }
+.ladder{ display:grid; grid-template-columns:repeat(7,minmax(150px,1fr)); gap:10px; overflow-x:auto; padding-bottom:6px; } .lcol{ display:flex; flex-direction:column; gap:8px; } .lstack{ display:flex; flex-direction:column; gap:8px; }
+.lc{ border:1px solid var(--line,#e3e3e8); border-left:3px solid var(--good,#1e8e3e); border-radius:10px; padding:10px 12px; background:var(--card,#fff); display:flex; flex-direction:column; gap:2px; } .lc.worse{ border-left-color:var(--bad,#c0392b); } .lc.cost{ background:var(--bg2,#fafafc); }
+.lc span{ font-size:12.5px; color:var(--mute,#666); } .lc b{ font-size:19px; } .lc small{ font-size:12px; } .lc.path{ box-shadow:0 0 0 2px var(--accent,#9E1B3C); }
+.bcards{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:10px; } .bc{ border:1px solid var(--line,#e3e3e8); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:3px; } .bc span{ font-size:13px; font-weight:600; } .bc em{ font-style:normal; color:var(--mute,#888); font-weight:400; } .bc b{ font-size:18px; } .bc small{ font-size:12px; }
+.ph .when{ font-size:12.5px; color:var(--accent,#9E1B3C); font-weight:600; margin-bottom:4px; }
+@media (max-width:1100px){ .kgrid{ grid-template-columns:repeat(3,minmax(0,1fr)); } .two{ grid-template-columns:1fr; } .bcards{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px){ .kgrid,.kgrid.k3{ grid-template-columns:repeat(2,minmax(0,1fr)); } .ladder{ grid-template-columns:repeat(7,170px); } }
+
 .crumbs{ font-size:14px; } .crumbs .linkb{ font-size:14px; } .mute{ color:var(--mute,#888); }
 .t.dd td,.t.dd th{ white-space:nowrap; } .t.dd tr.bad-row td{ background:rgba(214,69,69,.06); } .t.dd tr.picked-row td{ background:rgba(110,91,255,.08); }
 .tagp{ display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; background:#eef0f4; color:#333; } .tagp.ok{ background:#e3f4e8; color:#1e6b34; } .tagp.warn{ background:#fdecea; color:#9b2c2c; }
@@ -438,6 +459,8 @@ details.lg summary span{ flex:1; }
 table.t.rank td:first-child{ text-align:left; } table.t.rank td{ white-space:nowrap; }
 
 @media (prefers-reduced-motion: reduce){ .drawer{ transition:none; } }
+.ask-t td:first-child{ white-space:nowrap; } .ask-t td,.ask-t th{ padding-top:6px; padding-bottom:6px; } .a-b .h4{ font-weight:600; margin:10px 0 4px; }
+.rules-t td,.rules-t th{ text-align:left !important; }
 </style>
 </head>
 <body>
@@ -517,7 +540,7 @@ const REP={};                                // lease rent paid ≈ gap between 
   for(const ver of ['actual','budget']) for(let t=0;t<24;t++){
     const hk=HK(t); const h=HALF[hk]; const mi=t%6; const half0=t-mi; let sw=0; for(let i=0;i<6;i++) sw+=SEAS[(half0+i)%12]; const w=SEAS[t%12]/sw;
     const g= ver==='budget'&&t>=18? 1.13*HALF.h1fy26.rev/h.rev : 1;   // plan: 13% growth on H1 FY26 (mid-point of AFL's 12-15% aspiration)
-    const revT=h.rev*w*g, mix=MIX[hk]; const rows={};
+    const revT=h.rev*w*g, mix=(ver==='budget'&&t>=18)? {rt:.405,ob:.142,wh:.323,b2b:.13} : MIX[hk]; const rows={};   // plan assumes direct channels gain share, per AFL's FY27 aims
     for(const s of STREAMS) for(const r of REGIONS){ const id=s.k+'|'+r.k;
       let rev=revT*s.sh*mix[r.k]*(1+noise(id+t,.04));
       const real=REAL[r.k]+noise(id+t+'rl',.012)+(t>=18?.006:0);
@@ -717,6 +740,10 @@ function revLTM(e,ver){ if(e<11){ return aggSimpleRev(e,ver)*12; } let s=0; for(
 function ltm(L,e,ver,key,sc){ if(e<11) return null; const S=aggregate(L,{s:e-11,e},ver,sc); return S? S[key]:null; }
 
 
+// title case for channel, category and brand labels
+const TC_SMALL=new Set(['a','an','and','as','at','but','by','for','in','of','on','or','per','the','to','vs','with','into','from','than']);
+function titleCase(s){ let first=true; return s.replace(/[A-Za-z][A-Za-z'’.-]*/g,w=>{ const lw=w.toLowerCase(), isFirst=first; first=false; if(w!==lw) return w; if(!isFirst&&TC_SMALL.has(lw)) return w; return w[0].toUpperCase()+w.slice(1); }); }
+for(const x of REGIONS) x.l=titleCase(x.l); for(const x of CATS) x.l=titleCase(x.l);
 </script>
 <script>
 // ===== UI =====
@@ -731,7 +758,7 @@ const ROW_L=Object.fromEntries(ROWS.map(r=>[r.id,`${ST_L[r.st]}, ${RG_S[r.reg]}`
 const EMPTY_L=()=>({div:null,st:null,reg:null,loc:null,cat:null,sty:null});
 
 const DEF_COLLAPSE=()=>({comm:true,pbt:false,samples:true,labStaff:true,supStaff:true,cons:true,site:true,da:true,corp:true,wcChg:true,fin:true,tax:true,nci:true,leases:true,intTax:true,capex:true,adjEbitda:true});
-const state={ view:'ov', per:'H1FY27', cmp:'ly', L:EMPTY_L(), tab:'pat',
+const state={ view:(document.documentElement.dataset.alt==='1')?'home':'ov', per:'H1FY27', cmp:(document.documentElement.dataset.alt==='1')?'budget':'ly', L:EMPTY_L(), tab:'pat',
   collapsed:DEF_COLLAPSE(), zoom:{}, sel:null, bridgeOpen:{}, alertSel:null, alertFilter:'all', alertTab:'feed',
   sc:{}, preset:null, treeSc:null, convo:[], rpFilter:'all', full:null };
 
@@ -928,18 +955,23 @@ function delta(u,a,b,dir){ if(a==null||b==null||!isFinite(a)||!isFinite(b)) retu
 function chip(u,dl){ if(!dl.txt) return ''; if(['m','ks','hc'].includes(u)&&dl.pc) return dl.pc; if(u==='m'&&dl.d!=null){ if(dl.cls==='flat') return '0'; const a=Math.abs(dl.d); return (dl.d>=0?'+':MINUS)+am(a,a>=100?0:1); } return dl.txt.replace(' pts',' pts'); }
 
 // ---------- nav and filters ----------
-const ICONS={dd:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5M10.5 8v5"/></svg>',ov:'<svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V9M11 16V5M16 16v-5"/></svg>',tree:'<svg viewBox="0 0 24 24"><path d="M4 5v14M4 12h6M10 7h4M10 17h4M10 7v10M14 7h6M14 17h6"/></svg>',
+const ICONS={home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',lad:'<svg viewBox="0 0 24 24"><path d="M5 5h14M5 10h10M5 15h6M5 20h3"/></svg>',dd:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5M10.5 8v5"/></svg>',ov:'<svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V9M11 16V5M16 16v-5"/></svg>',tree:'<svg viewBox="0 0 24 24"><path d="M4 5v14M4 12h6M10 7h4M10 17h4M10 7v10M14 7h6M14 17h6"/></svg>',
  sc:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
  rp:'<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>',
  ask:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg>',
  al:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>'};
 function renderNav(){ const al=alertsFor().filter(a=>a.status==='open'||a.status==='esc').length;
-  $('#nav').innerHTML=[['ov','Overview'],['tree','Value tree'],['dd','Find the cause'],['sc','Scenarios'],['rp','Reports'],['ask','Ask'],['al','Alerts']].map(([k,l])=>`<button class="${state.view===k?'on':''}" data-v="${k}">${ICONS[k]}<span class="lab">${l}</span>${k==='al'&&al?`<span class="badge">${al}</span>`:''}</button>`).join('');
+  if(ALT){ const grp=[['',[['home','Home'],['lad','Margin ladder'],['tree','Value Tree'],['dd','Root Cause Analysis']]],['Channels',[['ch-rt','Retail stores'],['ch-ob','Online B2C'],['ch-wh','Wholesale'],['ch-b2b','B2B and others']]],['Act',[['sc','Scenarios'],['rp','Reports'],['ask','Ask'],['al','Alerts']]]];
+    $('#nav').innerHTML=grp.map(([g,items])=>(g?`<div class="navg">${g}</div>`:'')+items.map(([k,l])=>`<button class="${state.view===k?'on':''}" data-v="${k}">${ICONS[k]||ICONS[k.startsWith('ch-')?'ov':'tree']||''}<span class="lab">${l}</span>${k==='al'&&al?`<span class="badge">${al}</span>`:''}</button>`).join('')).join('');
+  } else {
+  $('#nav').innerHTML=[['ov','Overview'],['tree','Value Tree'],['dd','Root Cause Analysis'],['sc','Scenarios'],['rp','Reports'],['ask','Ask'],['al','Alerts']].map(([k,l])=>`<button class="${state.view===k?'on':''}" data-v="${k}">${ICONS[k]}<span class="lab">${l}</span>${k==='al'&&al?`<span class="badge">${al}</span>`:''}</button>`).join('');
+  }
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{ state.view=b.dataset.v; renderAll(); window.scrollTo(0,0); }); }
 function opt(v,l,cur){ return `<option value="${v}" ${cur===v?'selected':''}>${esc(l)}</option>`; }
 function renderFilters(){ const L=state.L; const v=state.view; const top=$('.top');
   if(v==='ov'){ top.style.display='none'; return; } top.style.display='';
-  const full=v==='tree'||v==='dd';
+  const persona= ALT? `<div class="sel"><label for="fPer2">View as</label><select id="fPer2">${Object.entries(PERSONAS).map(([k,[l]])=>opt(k,l,state.persona||'md')).join('')}</select></div>` : '';
+  const full=v==='tree'||v==='dd'||v==='lad'||v==='home'||v.startsWith('ch-');
   let html=`<div class="sel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--mute)"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><select id="fPer" aria-label="Period">
     <optgroup label="Reported periods">${PERIODS.filter(p=>p.kind!=='month').map(p=>opt(p.k,p.l,state.per)).join('')}</optgroup><optgroup label="Months">${PERIODS.filter(p=>p.kind==='month').map(p=>opt(p.k,p.l,state.per)).join('')}</optgroup></select></div>`;
   if(full){ const sts=STREAMS.filter(s=>!L.div||s.d===L.div);
@@ -949,7 +981,9 @@ function renderFilters(){ const L=state.L; const v=state.view; const top=$('.top
    ${locSelects()}
    <div class="sel"><label for="fCat">Category</label><select id="fCat">${opt('','All',L.cat||'')}${CATS.filter(c=>!L.st||CMIX[L.st][c.k]).map(c=>opt(c.k,c.l,L.cat)).join('')}</select></div>
    ${L.cat?`<div class="sel"><label for="fSty">Style</label><select id="fSty">${opt('','All',L.sty||'')}${STYLES.filter(x=>x.cat===L.cat&&(!L.st||x.brand===L.st)).map(x=>opt(x.id,L.st?x.l:`${ST_L[x.brand]} · ${x.l}`,L.sty)).join('')}</select></div>`:''}`; }
+  if(persona) html=persona+html;
   $('#filters').innerHTML=html;
+  const fp2=$('#fPer2'); if(fp2) fp2.onchange=e=>{ state.persona=e.target.value; renderAll(); };
   $('#fPer').onchange=e=>{ state.per=e.target.value; renderAll(); };
   if(!full) return;
   $('#filters').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{ state.cmp=b.dataset.c; renderAll(); });
@@ -1368,18 +1402,208 @@ function bindRp(){ const p=$('#page'); p.querySelectorAll('[data-rf]').forEach(b
   $('#rpNew').onclick=newReportForm; }
 
 // ---------- ask ----------
-const QUESTIONS=['How is Maharashtra doing against plan?','Where do commissions cost most?','How did H1 FY27 compare with H1 FY26?','How is Tommy Hilfiger doing online?','What does product cost per piece?','Where did the cash go?','Which numbers here are reported?'];
+const QUESTIONS=['How is Maharashtra performing?','How is the West zone performing?','How are the stores in Lucknow performing?','Which states are furthest below plan?','Worst 5 stores in Mumbai','Compare North and South','How is Arrow doing in Bengaluru?','Which cities sell the least at full price?','Which brands are behind plan in Maharashtra?','What are the best ways to grow the West zone?','How can we grow Mumbai?','What should we do to grow company-wide?','What is the best way to raise profit after tax by 5%?','How do we grow Tommy Hilfiger in the South?'];
 const rchip=(id,l)=>`<span class="ref-chip" data-on="${id}">${esc(l||N[id].l)}</span>`;
 function findStream(ql){ return STREAMS.find(s=>ql.includes(s.l.toLowerCase())||(s.k==='uspa'&&/uspa|polo/.test(ql))||(s.k==='th'&&/tommy/.test(ql))||(s.k==='ck'&&/calvin|\bck\b/.test(ql))||(s.k==='fm'&&/flying/.test(ql))); }
 function findRegion(ql){ if(/retail|store|ebo/.test(ql)&&!/cost per/.test(ql)) return 'rt'; if(/online|e-?commerce|b2c/.test(ql)) return 'ob'; if(/wholesale|mbo|department/.test(ql)) return 'wh'; if(/b2b/.test(ql)) return 'b2b'; return null; }
 const ESTN='<p class="hint">Company totals are AFL’s reported figures; brand and channel numbers are estimates until AFL’s data is connected.</p>';
-function answer(q){ const P=P0(), S=vals({},P,'actual'), LY=vals({},shiftP(P,12),'actual'), pn=perName(P); const ql=q.toLowerCase();
+// ---------- Ask: questions about places, brands, channels, categories, stores and styles ----------
+const ASK_ALIAS={'bangalore':'Bengaluru','bombay':'Mumbai','calcutta':'Kolkata','madras':'Chennai','cochin':'Kochi','delhi ncr':'New Delhi','ncr':'New Delhi','tamilnadu':'Tamil Nadu','orissa':'Odisha','mp':'Madhya Pradesh','up':'Uttar Pradesh'};
+const CAT_SYN={shirts:'shirt|shirts|formal shirt',polos:'polo|polos',tshirts:'t-shirt|t-shirts|tshirt|tshirts|tees|tee',denim:'denim|jeans',blazers:'blazer|blazers|suit|suits',adj:'footwear|shoes|sneakers|innerwear|accessories|accessory'};
+const ZONE_RE={N:'north|northern',W:'west|western',S:'south|southern',E:'east|eastern'};
+function askEntities(ql){ let t=' '+ql.replace(/[?.,!]/g,' ')+' '; const out=[]; const take=(re,ent)=>{ const m=t.match(re); if(!m) return false; out.push({...ent,pos:m.index}); t=t.slice(0,m.index)+' '.repeat(m[0].length)+t.slice(m.index+m[0].length); return true; };
+  for(const [a,b] of Object.entries(ASK_ALIAS)) t=t.replace(new RegExp('\\b'+a+'\\b','g'),b.toLowerCase());
+  // stores: "<city> 04" or "store 04 in mumbai"
+  for(const s of SHOPS){ const nm=s.l.toLowerCase(); const n=nm.split(' ').pop(); const city=nm.slice(0,nm.length-n.length-1); const re=new RegExp('\\b'+city+'\\s*(store\\s*)?(no\\.?\\s*)?0?'+(+n)+'\\b'); if(re.test(t)) take(re,{k:'loc',id:s.id,lvl:'store'}); }
+  const places=Object.values(LOC).filter(n=>n.lvl==='city'||n.lvl==='state').sort((a,b)=>b.l.length-a.l.length);
+  for(const n of places){ const names=[n.l.toLowerCase()]; if(n.id==='s:PB') names.push('punjab'); for(const nm of names){ if(take(new RegExp('\\b'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b'),{k:'loc',id:n.id,lvl:n.lvl})) break; } }
+  for(const [z,re] of Object.entries(ZONE_RE)) take(new RegExp('\\b('+re+')(\\s+(zone|region|india))?\\b'),{k:'loc',id:'z:'+z,lvl:'zone'});
+  for(const s of STYLES){ const nm=s.l.toLowerCase(); if(t.includes(nm)) take(new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),{k:'sty',id:s.id}); }
+  for(const s of STREAMS){ const alts=[s.l.toLowerCase()]; if(s.k==='uspa') alts.push('us polo','uspa','polo assn'); if(s.k==='th') alts.push('tommy'); if(s.k==='ck') alts.push('ck','calvin'); if(s.k==='fm') alts.push('flying machine'); for(const a of alts){ if(take(new RegExp('(^|[^a-z])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])'),{k:'st',id:s.k})) break; } }
+  for(const c of CATS) take(new RegExp('\\b('+CAT_SYN[c.k]+')\\b'),{k:'cat',id:c.k});
+  const CH={b2b:'online b2b|b2b|marketplaces?',rt:'retail|own stores|exclusive (brand )?(stores|outlets)',ob:'online b2c|e-?commerce|website|online',wh:'wholesale|mbos?|department stores?|multi-?brand'};
+  for(const [k,re] of Object.entries(CH)) take(new RegExp('\\b('+re+')\\b'),{k:'reg',id:k});
+  return out.sort((a,b)=>a.pos-b.pos); }
+function askLevel(ql){ if(/\b(stores?|outlets?|shops?|ebos?|doors)\b/.test(ql)) return 'store'; if(/\bcit(y|ies)\b/.test(ql)) return 'city'; if(/\bstates?\b/.test(ql)) return 'state'; if(/\b(zones?|regions?)\b/.test(ql)) return 'zone';
+  if(/\bbrands?\b/.test(ql)) return 'brand'; if(/\bchannels?\b/.test(ql)) return 'channel'; if(/\bcategor(y|ies)\b/.test(ql)) return 'cat'; if(/\b(styles?|products?|skus?|lines?)\b/.test(ql)) return 'sty'; return null; }
+function askMetric(ql){ if(/discount|full.?price|markdown|tag price|realis/.test(ql)) return 'fp'; if(/margin|profit|ebitda/.test(ql)) return 'margin'; if(/per sq|sq\.? ?ft|productiv|density/.test(ql)) return 'psf';
+  if(/growth|grew|last year|year on year|yoy|vs h1 fy26/.test(ql)) return 'ly'; if(/commission/.test(ql)) return 'comm'; if(/stock sold|sell.?through/.test(ql)) return 'st'; if(/revenue|sales|biggest|largest|contribut/.test(ql)&&!/plan/.test(ql)) return 'rev'; return 'gap'; }
+const ASK_MLAB={gap:'gap to plan',ly:'growth on last year',fp:'share sold at full price',margin:'brand EBITDA margin',psf:'sales per sq. ft.',comm:'commission rate',st:'share of stock sold',rev:'revenue'};
+// ---- forward-looking: where growth can come from, sized from the value tree ----
+function askLevers(L,label,P,cw){ const E=x=>({...EMPTY_L(),...x}); const a=vals(E(L),P,'actual'), b=cmpV(E(L),P), co=vals(E({}),P,'actual'); if(!a||!a.rev) return `<p>There are no sales for ${esc(label)} in ${perName(P)}.</p>`+ASK_NOTE;
+  const months=P.e-P.s+1, yr=12/months; const gm=Math.max(.05,(a.rev-a.cons-a.comm)/a.rev); const out=[];
+  const isStore=L.loc&&LOC[L.loc].lvl==='store';
+  // 1 volume
+  if(b&&a.samples<b.samples*0.995){ const rv=(b.samples-a.samples)*a.price*a.real; out.push({l:'Sell more pieces',w:`${pcsTxt(b.samplesK-a.samplesK)} pieces short of ${cw} (${pctTxt(a.samples,b.samples)} on volume).`,v:rv*gm,r:rv}); }
+  // 2 discounting
+  const tgt=Math.max(b?b.real:0,co.real); if(a.real<tgt-0.002){ const rv=a.owed*(tgt-a.real); out.push({l:'Discount less',w:`Keeps ${num(a.real*100,1)}% of tag price, against ${num(tgt*100,1)}% ${b&&b.real>=co.real?'in '+cw:'for AFL as a whole'}.`,v:rv*(1-a.commRate),r:rv}); }
+  else out.push({l:'Discount less',w:`Already keeps ${num(a.real*100,1)}% of tag price; each further point is worth this much.`,v:a.owed*.01*(1-a.commRate),r:a.owed*.01});
+  // 3 commissions
+  if(a.comm>0){ if(a.commRate>co.commRate+0.005) out.push({l:'Lower commission rates',w:`Pays ${num(a.commRate*100,1)}% of revenue in commission, against ${num(co.commRate*100,1)}% for AFL.`,v:a.rev*(a.commRate-co.commRate),r:null});
+    else out.push({l:'Lower commission rates',w:`Pays ${num(a.commRate*100,1)}% of revenue; value of a 5% lower rate.`,v:a.comm*.05,r:null}); }
+  // 4 buying
+  out.push({l:'Buy for less',w:`Product cost is ${am(a.cons)}; value of 1% off the cost to buy each piece.`,v:a.cons*.01,r:null});
+  // 5 weak stores
+  if(!isStore){ const pool=SHOPS.filter(s=>(!L.loc||locPath(s.id).some(n=>n.id===L.loc))&&(!L.st||s.brand===L.st)&&(!L.reg||L.reg==='rt'));
+    if(pool.length&&pool.length<=1100&&!L.cat&&!L.sty){ const rows=pool.map(s=>{ const LL=E({...L,loc:s.id,st:s.brand,div:STREAM_BY[s.brand].d,reg:'rt'}); const x=vals(LL,P,'actual'), y=cmpV(LL,P); return x&&y?{s,x,y,g:x.rev/y.rev-1}:null; }).filter(Boolean);
+      const weak=rows.filter(r=>r.g<-.10).sort((p,q)=>p.g-q.g); if(weak.length){ const rv=weak.reduce((t,r)=>t+(r.y.rev-r.x.rev),0); out.push({l:'Fix the weakest stores',w:`${weak.length} store${weak.length>1?'s are':' is'} more than 10% below ${cw}, led by ${weak.slice(0,3).map(r=>esc(locName(r.s.id))).join(', ')}. Value of bringing them back to ${cw}.`,v:rv*gm,r:rv,loc:weak[0].s.id}); } } }
+  // 6 weakest place below
+  if(!isStore){ const n=LOC[L.loc||'all']; if(n&&n.lvl!=='city'&&n.kids.length){ const kids=n.kids.map(k=>{ const x=vals(E({...L,loc:k.id}),P,'actual'), y=cmpV(E({...L,loc:k.id}),P); return x&&y?{k,x,y,g:x.rev/y.rev-1}:null; }).filter(Boolean).sort((p,q)=>p.g-q.g);
+      if(kids.length&&kids[0].g<-0.01){ const k=kids[0]; const rv=k.y.rev-k.x.rev; out.push({l:`Recover ${k.k.l}`,w:`The weakest ${k.k.lvl==='zone'?'region':k.k.lvl} here, ${fmtPct(k.g)} against ${cw}.`,v:rv*gm,r:rv,loc:k.k.id}); } } }
+  // 7 mix: grow the strongest category, fix the weakest
+  if(!L.cat&&!L.sty){ const LY=shiftP(P,12); const cats=CATS.filter(c=>!L.st||CMIX[L.st][c.k]).map(c=>{ const x=vals(E({...L,cat:c.k}),P,'actual'), y=cmpV(E({...L,cat:c.k}),P), z=LY?vals(E({...L,cat:c.k}),LY,'actual'):null; return x&&x.rev?{c,x,y,z}:null; }).filter(Boolean);
+    if(cats.length>1){ const weak=cats.filter(c=>c.y&&c.x.rev<c.y.rev).sort((p,q)=>(p.x.rev/p.y.rev)-(q.x.rev/q.y.rev))[0]; const best=cats.slice().sort((p,q)=>(q.z?q.x.rev/q.z.rev:0)-(p.z?p.x.rev/p.z.rev:0))[0];
+      if(weak){ const rv=weak.y.rev-weak.x.rev; out.push({l:`Fix ${weak.c.l}`,w:`The category furthest behind ${cw} (${pctTxt(weak.x.rev,weak.y.rev)}), with ${num(fullPrice(weak.x.real,'rt').fs*100,0)}% sold at full price. ${best&&best.c.k!==weak.c.k&&best.z&&best.x.rev>best.z.rev?`${best.c.l} is growing fastest (${pctTxt(best.x.rev,best.z.rev)} on last year).`:''}`,v:rv*gm,r:rv}); } } }
+  // company-wide: stock
+  const extra=(!L.loc&&!L.st&&!L.reg&&!L.cat&&!L.sty)?`<p>Separately, holding 10 fewer days of stock would free about ${am(co.rev/months*12/365*10,0)} of cash (inventory was 108 days at September 2026).</p>`:'';
+  out.sort((p,q)=>q.v-p.v); const top=out.slice(0,5); const total=top.reduce((t,o)=>t+o.v,0);
+  let h=`<p><b>Where growth can come from in ${esc(label)}</b>, based on ${perName(P)}. Ranked by estimated profit over a full year; the biggest lever is <b>${esc(top[0].l)}</b>, worth about ${am(top[0].v*yr)} a year.</p>`;
+  h+=`<div class="tw"><table class="t ask-t"><thead><tr><th>Lever</th><th style="text-align:left">What the tree shows</th><th>Revenue a year</th><th>Profit a year</th></tr></thead><tbody>${top.map(o=>`<tr><td><b>${esc(o.l)}</b></td><td style="text-align:left;white-space:normal">${o.w}</td><td>${o.r!=null?am(o.r*yr):'–'}</td><td><b>${am(o.v*yr)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<p class="hint">Sized on this period’s numbers and annualised. Levers overlap (a weak place shows up in volume and in its stores), so they do not simply add up. Profit is before rent and overheads.</p>`+extra;
+  const go=top.find(o=>o.loc); h+=`<p><button class="linkb" data-rca='${JSON.stringify(L).replace(/'/g,'&#39;')}'>Open ${esc(label)} in Root Cause Analysis</button>${go?` · <button class="linkb" data-rca='${JSON.stringify({...L,loc:go.loc}).replace(/'/g,'&#39;')}'>Go to ${esc(locName(go.loc))}</button>`:''}</p>`;
+  return h+ASK_NOTE; }
+function fmtPct(v){ return `<span class="${v<0?'bad-t':'good-t'}">${v>=0?'+':MINUS}${num(Math.abs(v)*100,1)}%</span>`; }
+const FWD_RE=/\b(how (can|do|should|could) we|how to|(increase|raise|lift)\b|recommend|best ways?|ways to|levers?|what (should|can|could) we|improve|grow(th)?\b.*\b(in|for|across)|drive growth|boost|turn (it )?around|recover|close the gap|fix|where .*growth (come|coming)|opportunit)/;
+function askGeo(q){ const ql=' '+q.toLowerCase()+' '; const ents=askEntities(ql); const level=askLevel(ql);
+  if(FWD_RE.test(ql)&&!/\b(how did|how is|how are)\b/.test(ql)){ window._askGeoHit=true; const P=P0(); const L={}; const nm=[]; const seen={}; for(const e of ents){ if(seen[e.k]) continue; seen[e.k]=1;
+      if(e.k==='loc'){ L.loc=e.id; if(LOC[e.id].lvl==='store'){ const s=LOC[e.id]; L.st=s.brand; L.div=STREAM_BY[s.brand].d; L.reg='rt'; } nm.push(locName(e.id)); }
+      else if(e.k==='st'){ L.st=e.id; L.div=STREAM_BY[e.id].d; nm.push(ST_L[e.id]); } else if(e.k==='reg'){ L.reg=e.id; nm.push(RG_L[e.id]); } else if(e.k==='cat'){ L.cat=e.id; nm.push(CAT_BY[e.id].l); } else { const s=STY_BY[e.id]; Object.assign(L,{sty:s.id,st:s.brand,div:STREAM_BY[s.brand].d,cat:s.cat}); nm.push(styName(e.id)); } }
+    return askLevers(L,nm.join(', ')||'AFL',P,cmpWordDD(P)); }
+  if(!ents.length&&!level) return null;
+  const P=P0(), pn=perName(P), cw=cmpWordDD(P), LYP=shiftP(P,12);
+  const X=L=>vals({...EMPTY_L(),...L},P,'actual'), B=L=>cmpV({...EMPTY_L(),...L},P), Y=L=>LYP?vals({...EMPTY_L(),...L},LYP,'actual'):null;
+  const lensOf=e=>e.k==='loc'?{loc:e.id}:e.k==='st'?{st:e.id,div:STREAM_BY[e.id].d}:e.k==='reg'?{reg:e.id}:e.k==='cat'?{cat:e.id}:(()=>{ const s=STY_BY[e.id]; return {sty:s.id,st:s.brand,div:STREAM_BY[s.brand].d,cat:s.cat}; })();
+  const nameOf=e=>e.k==='loc'?locName(e.id):e.k==='st'?ST_L[e.id]:e.k==='reg'?RG_L[e.id]:e.k==='cat'?CAT_BY[e.id].l:styName(e.id);
+  const kinds={}; for(const e of ents) (kinds[e.k]=kinds[e.k]||[]).push(e);
+  const compare=/\b(vs|versus|compare|compared|against each other|or)\b/.test(ql) && Object.values(kinds).some(a=>a.length>=2);
+  const base={}; const nm=[]; for(const [k,a] of Object.entries(kinds)){ if(compare&&a.length>=2) continue; Object.assign(base,lensOf(a[0])); nm.push(nameOf(a[0])); }
+  if(base.loc&&LOC[base.loc].lvl==='store'){ const st=LOC[base.loc]; base.st=st.brand; base.div=STREAM_BY[st.brand].d; base.reg='rt'; }
+  const metricOf=(m,a,b,y,extra)=>{ if(!a) return null; if(m==='gap') return b?a.rev/b.rev-1:null; if(m==='ly') return y?a.rev/y.rev-1:null; if(m==='fp') return extra.fs; if(m==='margin') return a.segEbitdaM; if(m==='psf') return extra.psf; if(m==='comm') return a.commRate; if(m==='st') return a.util; return a.rev; };
+  const fmtM=(m,v)=>v==null?'–':(m==='gap'||m==='ly')&&Math.abs(v)<0.0005?'<span>0.0%</span>':(m==='gap'||m==='ly')?`<span class="${v<0?'bad-t':'good-t'}">${v>=0?'+':MINUS}${num(Math.abs(v)*100,1)}%</span>`:m==='psf'?'₹'+num(v,0):m==='rev'?am(v):num(v*100,1)+'%';
+  const g=(a,b)=>b&&b.rev?fmtM('gap',a.rev/b.rev-1):'–';
+  const rcaBtn=(L,label)=>`<button class="linkb" data-rca='${JSON.stringify(L).replace(/'/g,'&#39;')}'>${label||'Open this in Root Cause Analysis'}</button>`;
+  const metricsRow=(lbl,L,isStore)=>{ const a=X(L); if(!a||!a.rev) return null; const b=B(L), y=Y(L); const st=isStore?LOC[L.loc]:null; const fs=st?fullPrice(a.real,'rt').fs:fpOf({...EMPTY_L(),...L},P).fs; const psf=st?salesPsf(a,st,P):null;
+    return {lbl,L,a,b,y,fs,psf,st}; };
+  const table=(rows,cols)=>`<div class="tw"><table class="t ask-t"><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const stdCols=(withPsf)=>[['','r=>`<b>${esc(r.lbl)}</b>`'],['Revenue',r=>am(r.a.rev,r.a.rev<10?2:undefined)],[`Gap to ${cw}`,r=>g(r.a,r.b)],['Vs last year',r=>g(r.a,r.y)],['Sold at full price',r=>num(r.fs*100,0)+'%'],['Brand EBITDA margin',r=>num(r.a.segEbitdaM*100,1)+'%']].map((c,i)=>i===0?['',r=>`<b>${esc(r.lbl)}</b>`]:c).concat(withPsf?[['Sales per sq. ft. a month',r=>r.psf!=null?'₹'+num(r.psf,0):'–']]:[]);
+  window._askGeoHit=true;
+  // ---- comparison ----
+  if(compare){ const [k,a]=Object.entries(kinds).find(([k,a])=>a.length>=2); const rows=a.map(e=>metricsRow(nameOf(e),{...base,...lensOf(e)},e.lvl==='store')).filter(Boolean);
+    if(rows.length<2) return `<p>One of those has no sales in ${pn} for this selection, so there is nothing to compare.</p>`;
+    const m=askMetric(ql); const mm=m==='rev'?'gap':m; const lead=rows.slice().sort((x,y)=>(metricOf(mm,y.a,y.b,y.y,y)||0)-(metricOf(mm,x.a,x.b,x.y,x)||0));
+    return `<p><b>${rows.map(r=>esc(r.lbl)).join(' against ')}</b>${nm.length?` (${esc(nm.join(', '))})`:''} in ${pn}. On ${ASK_MLAB[mm]}, <b>${esc(lead[0].lbl)}</b> is ahead at ${fmtM(mm,metricOf(mm,lead[0].a,lead[0].b,lead[0].y,lead[0]))}, against ${fmtM(mm,metricOf(mm,lead[lead.length-1].a,lead[lead.length-1].b,lead[lead.length-1].y,lead[lead.length-1]))} for ${esc(lead[lead.length-1].lbl)}.</p>`
+      +table(rows,stdCols(rows.every(r=>r.st)))+ASK_NOTE; }
+  // ---- lists: stores, cities, states, zones, brands, channels, categories, styles ----
+  const locE=(kinds.loc||[])[0]; const scope=base.loc&&LOC[base.loc].lvl!=='store'?LOC[base.loc]:(base.loc?null:ROOT);
+  const m=askMetric(ql); const worstFirst=!/\b(top|best|highest|leading|strongest|biggest|largest|most)\b/.test(ql)||/\b(worst|weakest|bottom|lowest|under|below|behind|lagging|poor|struggl|declin|fall)\w*/.test(ql);
+  const nm2=(ql.match(/\b(top|bottom|best|worst)\s+(\d+)\b/)||[])[2]; const N=nm2?Math.min(25,+nm2):5;
+  const rankWords=/\b(top|best|worst|weakest|bottom|lowest|highest|leading|strongest|which|rank|list|all|under|below|behind|lagging)\w*/.test(ql);
+  const sameLvl=locE&&!(kinds.loc.length>1)&&((level==='zone'&&locE.lvl==='zone')||(level==='state'&&locE.lvl==='state')||(level==='city'&&locE.lvl==='city'));
+  if(level&&!(level==='store'&&base.loc&&LOC[base.loc].lvl==='store')&&!(sameLvl&&!rankWords)){ let items=[];
+    if(level==='store'){ const pool=SHOPS.filter(s=>(!scope||scope.id==='all'||locPath(s.id).some(n=>n.id===scope.id))&&(!base.st||s.brand===base.st));
+      items=pool.map(s=>metricsRow(locName(s.id),{...base,loc:s.id,st:s.brand,div:STREAM_BY[s.brand].d,reg:'rt'},true)).filter(Boolean); }
+    else if(['city','state','zone'].includes(level)){ const want=level; const pool=Object.values(LOC).filter(n=>n.lvl===want&&(!scope||scope.id==='all'||locPath(n.id).some(p=>p.id===scope.id)));
+      items=pool.map(n=>metricsRow(n.l,{...base,loc:n.id})).filter(Boolean); }
+    else if(level==='brand') items=STREAMS.map(s=>metricsRow(s.l,{...base,st:s.k,div:s.d})).filter(Boolean);
+    else if(level==='channel') items=REGIONS.map(r=>metricsRow(r.l,{...base,reg:r.k})).filter(Boolean);
+    else if(level==='cat') items=CATS.filter(c=>!base.st||CMIX[base.st][c.k]).map(c=>metricsRow(c.l,{...base,cat:c.k})).filter(Boolean);
+    else if(level==='sty') items=STYLES.filter(x=>(!base.st||x.brand===base.st)&&(!base.cat||x.cat===base.cat)).map(x=>metricsRow(styName(x.id),{...base,sty:x.id,st:x.brand,div:STREAM_BY[x.brand].d,cat:x.cat})).filter(Boolean);
+    if(!items.length) return `<p>There are no ${level==='store'?'stores':'results'} for that selection in ${pn}.</p>`+ASK_NOTE;
+    const mm=m; items.forEach(r=>r.v=metricOf(mm,r.a,r.b,r.y,r)); const sorted=items.filter(r=>r.v!=null).sort((x,y)=>worstFirst?x.v-y.v:y.v-x.v);
+    const where=scope&&scope.id!=='all'?` in ${scope.l}`:''; const filt=nm.filter(x=>!scope||x!==scope.l); const ctx=filt.length?` (${filt.join(', ')})`:'';
+    const lvlName={store:'stores',city:'cities',state:'states',zone:'regions',brand:'brands',channel:'channels',cat:'categories',sty:'styles'}[level];
+    const total=items.reduce((s,r)=>s+r.a.rev,0); const below=items.filter(r=>r.b&&r.a.rev<r.b.rev).length;
+    let h=`<p><b>${items.length} ${lvlName}${where}${ctx}</b> in ${pn}, with ${am(total)} of revenue. ${below} ${below===1?'is':'are'} below ${cw}.`;
+    const showBoth=!/\b(top|best|worst|weakest|bottom|lowest|highest|leading|strongest|under|below|behind|lagging)\w*/.test(ql)&&items.length>N*2;
+    if(showBoth){ const asc=sorted.slice().sort((x,y)=>x.v-y.v); h+=` Weakest on ${ASK_MLAB[mm]}: <b>${esc(asc[0].lbl)}</b> (${fmtM(mm,asc[0].v)}); strongest: <b>${esc(asc[asc.length-1].lbl)}</b> (${fmtM(mm,asc[asc.length-1].v)}).</p>`;
+      h+=`<div class="h4">Weakest ${N}</div>`+table(asc.slice(0,N),stdCols(level==='store'))+`<div class="h4" style="margin-top:10px">Strongest ${N}</div>`+table(asc.slice(-N).reverse(),stdCols(level==='store')); }
+    else { const list=items.length<=10&&!nm2?sorted:sorted.slice(0,N); h+=` ${worstFirst?'Weakest':'Strongest'} on ${ASK_MLAB[mm]}: <b>${esc(sorted[0].lbl)}</b> (${fmtM(mm,sorted[0].v)}).</p>`+table(list,stdCols(level==='store')); }
+    if(level==='store'&&scope&&scope.lvl==='city'){ const fr=items.filter(r=>r.st.type==='Franchise').length; h+=`<p class="hint">${fr} franchise and ${items.length-fr} company-run stores. Sales per sq. ft. is a monthly average.</p>`; }
+    return h+`<p>${rcaBtn(scope&&scope.id!=='all'?{...base,loc:scope.id}:{...base})}</p>`+ASK_NOTE; }
+  // ---- single lens summary ----
+  const L={...base}; const r=metricsRow(nm.join(', ')||'AFL',L,!!(L.loc&&LOC[L.loc].lvl==='store')); if(!r) return `<p>There are no sales for ${esc(nm.join(', '))} in ${pn}.</p>`+ASK_NOTE;
+  const co=X({}); const share=r.a.rev/co.rev; const gp=r.b?r.a.rev/r.b.rev-1:null, gy=r.y?r.a.rev/r.y.rev-1:null;
+  let h=`<p><b>${esc(r.lbl)}</b> in ${pn}: revenue ${am(r.a.rev,r.a.rev<10?2:undefined)}, ${gp!=null?`${fmtM('gap',gp)} against ${cw}`:''}${gy!=null?` and ${fmtM('ly',gy)} on last year`:''}. That is ${num(share*100,share<.01?2:1)}% of AFL’s revenue. Brand EBITDA margin is ${num(r.a.segEbitdaM*100,1)}%${r.b?` (plan ${num(r.b.segEbitdaM*100,1)}%)`:''}; ${num(r.fs*100,0)}% of pieces sold at full price.`;
+  if(r.st){ const rent=storeRent(r.st,P,'actual'); h+=` It is a ${r.st.type==='Franchise'?'franchise':'company-run'} store of ${num(r.st.sqft,0)} sq. ft., selling ₹${num(r.psf,0)} per sq. ft. a month, with ${am(r.a.segEbitda-rent,2)} of profit after rent.`;
+    const peers=LOC[r.st.city].kids.filter(s=>s.brand===r.st.brand&&s.id!==r.st.id).map(s=>metricsRow(locName(s.id),{loc:s.id,st:s.brand,div:STREAM_BY[s.brand].d,reg:'rt'},true)).filter(Boolean).sort((x,y)=>y.psf-x.psf);
+    h+='</p>'; if(peers.length) h+=`<p>Against other ${ST_L[r.st.brand]} stores in ${LOC[r.st.city].l}, the best sells ₹${num(peers[0].psf,0)} per sq. ft. (${esc(peers[0].lbl)}).</p>`+table([r,peers[0]],stdCols(true)); }
+  else { h+='</p>';
+    if(L.loc&&LOC[L.loc].lvl!=='all'){ const n=LOC[L.loc]; const sib=LOC[n.parent].kids.map(k=>metricsRow(k.l,{...L,loc:k.id})).filter(x=>x&&x.b).sort((x,y)=>(x.a.rev/x.b.rev)-(y.a.rev/y.b.rev)); const rank=sib.findIndex(x=>x.L.loc===n.id)+1;
+      if(sib.length>1&&rank) h+=`<p>It ranks ${rank} of ${sib.length} ${n.lvl==='zone'?'regions':n.lvl==='state'?'states in '+LOC[n.parent].l:'cities in '+LOC[n.parent].l} on gap to ${cw}${rank===1?', the weakest':rank===sib.length?', the strongest':''}.</p>`;
+      const kids=n.lvl==='city'? n.kids.filter(s=>!L.st||s.brand===L.st).map(s=>metricsRow(locName(s.id),{...L,loc:s.id,st:s.brand,div:STREAM_BY[s.brand].d,reg:'rt'},true)).filter(Boolean) : n.kids.map(k=>metricsRow(k.l,{...L,loc:k.id})).filter(Boolean);
+      kids.sort((x,y)=>(x.b?x.a.rev/x.b.rev:1)-(y.b?y.a.rev/y.b.rev:1));
+      if(kids.length){ const below=kids.filter(x=>x.b&&x.a.rev<x.b.rev).length; const lab=n.lvl==='zone'?'states':n.lvl==='state'?'cities':'stores';
+        h+=`<p>${below} of its ${kids.length} ${kids.length===1?lab.replace(/ies$/,'y').replace(/s$/,''):lab} ${below===1?'is':'are'} below ${cw}. ${n.lvl==='city'?'Weakest stores':'Below it, from weakest'}:</p>`+table(kids.slice(0,n.lvl==='city'?5:8),stdCols(n.lvl==='city')); } }
+    else if(!L.loc){ const kids=Object.values(LOC).filter(n=>n.lvl==='zone').map(z=>metricsRow(z.l,{...L,loc:z.id})).filter(Boolean).sort((x,y)=>(x.b?x.a.rev/x.b.rev:1)-(y.b?y.a.rev/y.b.rev:1));
+      if(kids.length) h+=`<p>By region, from weakest:</p>`+table(kids,stdCols(false)); } }
+  return h+`<p>${rcaBtn(L)}</p>`+ASK_NOTE; }
+// ---- target questions: "increase PAT by 0.5%", "raise EBITDA by ₹10 Cr", "lift EBITDA margin by 1 point"
+const TGT_MET=[
+ {k:'ebitdaM',re:/ebitda margin/,l:'EBITDA margin',f:S=>S.ebitda/S.rev,marg:1},
+ {k:'netM',re:/(net|pat|profit) margin|margin after tax/,l:'Net margin',f:S=>(S.pbt-S.tax)/S.rev,marg:1},
+ {k:'ebitda',re:/ebitda/,l:'EBITDA',f:S=>S.ebitda},
+ {k:'pat',re:/profit after tax|\bpat\b|net profit|bottom line|\bprofits?\b|earnings/,l:'Profit after tax',f:S=>S.pbt-S.tax},
+ {k:'rev',re:/revenue|sales|top line|turnover/,l:'Revenue',f:S=>S.rev}];
+const TGT_VERB=/\b(increase|raise|improve|lift|boost|grow|add|recommend|recommendation|get|take|push|move|deliver|achieve|hit|best way|how (can|do|should) we)/;
+const TGT_SKIP=['tax','nci','fxo','daRate','assets','base'];
+function tgtParse(ql){ const met=TGT_MET.find(m=>m.re.test(ql)); if(!met||!TGT_VERB.test(ql)) return null;
+  const m=ql.match(/(?:by|of|another|extra|additional)\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(%|percent|per cent|pts?\b|points?|percentage points?|bps|basis points|cr\b|crores?|crs?\b)?/)
+        || ql.match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)\s*(cr\b|crores?)?/) || ql.match(/(\d+(?:\.\d+)?)\s*(%|percent|pts?\b|points?|bps|cr\b|crores?)/);
+  if(!m) return {met,kind:null};
+  let v=+m[1], u=(m[2]||'').trim(); if(/^₹|rs|inr/.test(m[0].replace(/^(by|of|another|extra|additional)\s*/,''))&&!u) u='cr';
+  if(/bps|basis/.test(u)) return {met,kind:'pts',v:v/10000};
+  if(/pt|point/.test(u)) return {met,kind:'pts',v:v/100};
+  if(/cr/.test(u)) return {met,kind:'amt',v};
+  if(/%|percent/.test(u)) return met.marg? {met,kind:'pts',v:v/100} : {met,kind:'rel',v:v/100};
+  return met.marg? {met,kind:'pts',v:v/100} : {met,kind:'amt',v}; }
+function tgtFmt(l,v){ const sg=v>0?'+':MINUS, a=Math.abs(v);
+  if(l.type==='pct') return `${sg}${num(a*100,a*100<1?2:1)}%`; if(l.type==='pts'||l.type==='ptsS') return `${sg}${num(a*100,2)} pts`; if(l.type==='days') return `${sg}${num(a,1)} days`; return `${sg}₹${num(a,1)} Cr`; }
+function tgtSolve(f,need,P){ const B=vals({},P,'actual'); const b0=f(B); const out=[];
+  for(const l of LEVERS){ if(TGT_SKIP.includes(l.k)) continue; const t=l.test!=null?l.test:.01*l.fav;
+    const X=vals({},P,'actual',scFrom({[l.k]:t})); const e=f(X)-b0; if(!isFinite(e)||Math.abs(e)<Math.abs(need)*1e-4) continue;
+    let r=need/e*t; if(Math.sign(r)!==Math.sign(l.fav)) continue;
+    const Y=vals({},P,'actual',scFrom({[l.k]:r})); const g=f(Y)-b0; if(g&&isFinite(g)) r=r*need/g;
+    const lim=Math.abs(l.fav>0?l.max:l.min); const share=Math.abs(r)/lim;
+    const Z=vals({},P,'actual',scFrom({[l.k]:r}));
+    out.push({l,r,share,dRev:Z.rev-B.rev,dPat:(Z.pbt-Z.tax)-(B.pbt-B.tax),dNd:Z.netDebt-B.netDebt}); }
+  return out.sort((x,y)=>x.share-y.share); }
+function askTarget(q){ const ql=q.toLowerCase(); const tp=tgtParse(ql); if(!tp) return null; const P=P0(), pn=perName(P); const B=vals({},P,'actual'); const met=tp.met;
+  if(!tp.kind) return null;
+  window._askGeoHit=true; const base=met.f(B);
+  const fmtM=v=>met.marg? num(v*100,2)+'%' : am(v,v<10?2:1);
+  let need, goal; if(tp.kind==='rel'){ need=base*tp.v; goal=`${met.l} up ${num(tp.v*100,tp.v*100<1?1:0)}%`; }
+  else if(tp.kind==='amt'){ need=tp.v; goal=`${met.l} up ${am(tp.v)}`; }
+  else { need= met.marg? tp.v : tp.v*B.rev; goal= met.marg? `${met.l} up ${num(tp.v*100,2)} pts` : `${met.l} up by ${num(tp.v*100,2)} pts of revenue`; }
+  const res=tgtSolve(met.f,need,P); const ok=res.filter(x=>x.share<=1);
+  if(!res.length) return `<p>No single lever in the tree moves ${esc(met.l.toLowerCase())} on its own.</p>`+ASK_NOTE;
+  const best=ok[0]||res[0]; const bl=best.l;
+  const nowTxt=(levNow(bl)||'')+((bl.k==='price'||bl.k==='consPS')&&levNow(bl)?' a piece':'');
+  let h=`<p><b>Target.</b> ${esc(goal)} in ${pn}: ${fmtM(base)} to ${fmtM(base+need)}, an extra ${met.marg? num(need*100,2)+' pts' : am(need,need<10?2:1)}.</p>`;
+  h+=`<p><b>Best single move: ${esc(bl.l)}, ${tgtFmt(bl,best.r)}</b>${nowTxt?` (today ${esc(nowTxt)})`:''}. This is the smallest change, against what is realistic for each lever, that hits the target on its own. ${esc(bl.why||'')}</p>`;
+  if(!ok.length) h+=`<p class="hint">No lever reaches this target within its normal range on its own, so it needs several moves together.</p>`;
+  const top=(ok.length?ok:res).slice(0,6); const nowU=l=>{ const t=levNow(l); return t&&(l.k==='price'||l.k==='consPS')? t+' a piece':t; };
+  if(!met.marg&&Math.abs(need)<2) h+=`<p class="hint">This is a small target, about ${am(need*2,1)} over a full year, so each lever needs only a slight move.</p>`;
+  h+=`<table class="ask-t"><thead><tr><th>Lever</th><th>Change Needed</th><th>Today</th><th>Effort</th></tr></thead><tbody>`+
+    top.map(x=>`<tr><td>${esc(x.l.l)}</td><td>${tgtFmt(x.l,x.r)}</td><td>${esc(nowU(x.l)||'–')}</td><td>${x.share<.15?'Small':x.share<.4?'Moderate':x.share<=1?'Large':'Beyond range'}</td></tr>`).join('')+`</tbody></table>`;
+  // a combined plan: top three levers, each carrying a third
+  const trio=top.slice(0,3); if(trio.length===3&&best.share>=.15){ const sc={}; trio.forEach(x=>sc[x.l.k]=x.r/3); let Z=vals({},P,'actual',scFrom(sc)); const got=met.f(Z)-base;
+    if(got&&isFinite(got)){ const k=need/got; trio.forEach(x=>sc[x.l.k]*=k); Z=vals({},P,'actual',scFrom(sc)); }
+    h+=`<p><b>Spread across three levers:</b> ${trio.map(x=>`${esc(x.l.l)} ${tgtFmt(x.l,sc[x.l.k])}`).join('; ')}. Each move is about a third of the size, which is usually easier to deliver than one large change.</p>`; }
+  if(tp.kind==='rel'&&!met.marg&&met.k!=='rev'){ const need2=tp.v*B.rev; const r2=tgtSolve(met.f,need2,P).filter(x=>x.share<=1);
+    h+=`<p class="hint">Read as ${num(tp.v*100,2)}% more ${esc(met.l.toLowerCase())}. If you meant ${num(tp.v*100,2)} points more margin (${esc(met.l.toLowerCase())} rising from ${num(base/B.rev*100,1)}% to ${num((base+need2)/B.rev*100,1)}% of revenue, ${am(need2)} more)${r2.length?`, the best single move is ${esc(r2[0].l.l)}, ${tgtFmt(r2[0].l,r2[0].r)}`:', no single lever gets there on its own'}.</p>`; }
+  h+=`<p class="hint">The changes are rates, so the same moves lift a full year by roughly the same percentage. Tax rate, depreciation rate and partners’ share are left out because management does not set them. Test any of these on the Scenarios page.</p>`;
+  return h+ASK_NOTE; }
+
+const ASK_NOTE='<p class="hint">Company totals are AFL’s reported figures. Region, city, store, category and style splits are illustrative until AFL’s data is connected.</p>';
+
+function answer(q){ const P=P0(), S=vals({},P,'actual'), LY=vals({},shiftP(P,12),'actual'), pn=perName(P); const ql=q.toLowerCase(); window._askGeoHit=false;
+  if(!/reported|real|accurate|source/.test(ql)){ const tA=askTarget(q); if(tA) return tA; const gA=askGeo(q); if(gA) return gA; }
   if(/reported|real|accurate|source/.test(ql)) return `<p>Reported: revenue, product cost, employee cost, other expenses, EBITDA, depreciation, finance cost, tax and partners’ share for H1 FY26, FY26 and H1 FY27; FY26 other expenses by type; channel mix, stores and working capital days. Estimated: splits by brand, channel and month, pieces, prices and headcount by role.</p>`;
   if(/commission/.test(ql)){ const rows=ROWS.map(r=>({r,a:vals({div:null,st:r.st,reg:r.reg},P,'actual')})).sort((x,y)=>y.a.comm-x.a.comm).slice(0,3);
     return `<p>${rchip('comm')} were ${am(S.comm)} in ${pn}, ${num(S.commRate*100,1)}% of revenue. Largest: ${rows.map(x=>`${ROW_L[x.r.id]} ${am(x.a.comm)}`).join(', ')}.</p>`+ESTN; }
   const ln=Object.values(LOC).find(n=>n.lvl!=='store'&&n.id!=='all'&&ql.includes(n.l.toLowerCase()));
   if(ln){ const L2={...EMPTY_L(),loc:ln.id}; const a=vals(L2,P,'actual'), b=cmpV(L2,P), cw=cmpWordDD(P); const kids=ln.kids.map(k=>{ const x=vals({loc:k.id},P,'actual'), y=cmpV({loc:k.id},P); return {k,g:y?x.rev/y.rev-1:0}; }).sort((x,y)=>x.g-y.g);
-    return `<p><b>${esc(ln.l)}</b> in ${pn}: ${rchip('rev')} ${am(a.rev)} against ${b?am(b.rev):'–'} in ${cw} (${pctTxt(a.rev,b&&b.rev)}). ${rchip('real')} ${num(a.real*100,1)}%. Weakest below it: ${esc(kids[0].k.lvl==='store'?locName(kids[0].k.id):kids[0].k.l)} (${kids[0].g>=0?'+':MINUS}${num(Math.abs(kids[0].g)*100,1)}%). Open Find the cause to go further.</p><p class="hint">Location splits are placeholders until AFL’s store data is connected.</p>`; }
+    return `<p><b>${esc(ln.l)}</b> in ${pn}: ${rchip('rev')} ${am(a.rev)} against ${b?am(b.rev):'–'} in ${cw} (${pctTxt(a.rev,b&&b.rev)}). ${rchip('real')} ${num(a.real*100,1)}%. Weakest below it: ${esc(kids[0].k.lvl==='store'?locName(kids[0].k.id):kids[0].k.l)} (${kids[0].g>=0?'+':MINUS}${num(Math.abs(kids[0].g)*100,1)}%). Open Root Cause Analysis to go further.</p><p class="hint">Location splits are placeholders until AFL’s store data is connected.</p>`; }
   const st=findStream(ql), rg=findRegion(ql);
   if(st||rg){ const L={...EMPTY_L(),st:st?st.k:null,reg:rg,div:st?st.d:null}; const a=vals(L,P,'actual'); const nm=[st?st.l:null,rg?RG_L[rg]:null].filter(Boolean).join(', ');
     return `<p><b>${esc(nm)}</b> in ${pn}: ${rchip('rev')} ${am(a.rev)}, ${rchip('segEbitda')} ${am(a.segEbitda)} (${num(a.segEbitdaM*100,1)}%). ${rchip('real')} ${num(a.real*100,1)}%; ${rchip('commRate')} ${num(a.commRate*100,1)}%.</p>`+ESTN; }
@@ -1390,31 +1614,32 @@ function answer(q){ const P=P0(), S=vals({},P,'actual'), LY=vals({},shiftP(P,12)
 function trendBlock(id,L,label){ L=L||{}; const m=N[id]; const e=P0().e; const t0=Math.max(0,e-5); const xs=[],a=[];
   for(let i=t0;i<=e;i++){ const A=vals({...EMPTY_L(),...L},{s:i,e:i},'actual'); xs.push(MONTHS[i].short); a.push(A?m.v(A):null); }
   return `<div class="trend"><div class="trend-h">${esc(label||m.l)}, last six months (monthly split estimated)</div><div class="tw"><table class="t"><thead><tr><th></th>${xs.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr><td>Estimate</td>${a.map(v=>`<td><b>${fvt(m.u,v)}</b></td>`).join('')}</tr></tbody></table></div></div>`; }
-function trendFor(q){ const ql=q.toLowerCase(); if(/reported|cash|debt/.test(ql)) return ''; if(/commission/.test(ql)) return trendBlock('commRate'); if(/product|landed/.test(ql)) return trendBlock('consPS'); return trendBlock('rev'); }
+function trendFor(q){ if(window._askGeoHit) return ''; const ql=q.toLowerCase(); if(/reported|cash|debt/.test(ql)) return ''; if(/commission/.test(ql)) return trendBlock('commRate'); if(/product|landed/.test(ql)) return trendBlock('consPS'); return trendBlock('rev'); }
 function viewAsk(){ const pn=perName(P0());
   return `<div class="ask"><div class="ph"><h2>Ask</h2><p>Answers are built from the value tree for ${esc(pn)}. Underlined numbers open the box they come from.</p></div>
    ${state.convo.length?'':`<div class="qs">${QUESTIONS.map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}
    <div class="convo">${state.convo.map(c=>`<div class="q-b">${esc(c.q)}</div><div class="a-b">${c.a}</div>`).join('')}</div>
    ${state.convo.length?`<div class="qs" style="margin-top:0">${QUESTIONS.filter(q=>!state.convo.find(c=>c.q===q)).slice(0,3).map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}
-   <form class="ask-bar" id="askF"><input id="askI" placeholder="Ask about the numbers, for example: how is Arrow doing in wholesale?" aria-label="Question"><button class="btn pri" type="submit">Ask</button></form></div>`; }
+   <form class="ask-bar" id="askF"><input id="askI" placeholder="Ask about any place, brand, channel, store or style, for example: how is Gujarat performing?" aria-label="Question"><button class="btn pri" type="submit">Ask</button></form></div>`; }
 function bindAsk(){ const p=$('#page'); const go=q=>{ if(!q.trim()) return; state.convo.push({q,a:answer(q)+trendFor(q)}); renderPage(); const c=p.querySelectorAll('.a-b'); if(c.length) c[c.length-1].scrollIntoView({block:'center'}); };
   p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>go(b.dataset.q)); $('#askF').onsubmit=e=>{ e.preventDefault(); go($('#askI').value); };
-  p.querySelectorAll('[data-on]').forEach(c=>c.onclick=()=>{ state.L=EMPTY_L(); openNode(c.dataset.on); }); }
+  p.querySelectorAll('[data-on]').forEach(c=>c.onclick=()=>{ state.L=EMPTY_L(); openNode(c.dataset.on); });
+  p.querySelectorAll('[data-rca]').forEach(c=>c.onclick=()=>{ state.L={...EMPTY_L(),...JSON.parse(c.dataset.rca)}; state.view='dd'; renderAll(); window.scrollTo(0,0); }); }
 
 // ---------- alerts page ----------
-const RULES=[['A1','Share of tag price kept below 62%','Realisation, by brand and channel','Below 62% in the period','Merchandising','CEO'],['A2','Commission above 20% of revenue','Commission rate, by brand and channel','Above 20% in the period','Channel heads','CFO'],['A3','Cost to buy each piece up more than 6%','Cost to buy each piece, by brand and channel','More than 6% above a year earlier','Sourcing','COO'],['A4','EBITDA margin below plan','EBITDA margin','More than 0.3 points below plan','CFO','CEO'],['A5','Net debt above March level','Net debt','Above the last year-end','CFO','Board']];
+const RULES=[['A1','Share of tag price kept below 62%','Share of tag price kept, by brand and channel','Below 62% in the period','Merchandising','CEO'],['A2','Commission above 20% of revenue','Commission rate, by brand and channel','Above 20% in the period','Channel heads','CFO'],['A3','Cost to buy each piece up more than 6%','Cost to buy each piece, by brand and channel','More than 6% above a year earlier','Sourcing','COO'],['A4','EBITDA margin below plan','EBITDA margin','More than 0.3 points below plan','CFO','CEO'],['A5','Net debt above March level','Net debt','Above the last year-end','CFO','Board']];
 function viewAl(){ const all=alertsFor(); const f=state.alertFilter; const list=all.filter(a=>f==='all'||a.status===f);
   const cnt=k=>all.filter(a=>a.status===k).length; if(!state.alertSel||!all.find(a=>a.id===state.alertSel)) state.alertSel=all[0]&&all[0].id; const sel=all.find(a=>a.id===state.alertSel);
   let h=`<div class="al-top"><div class="ph"><h2>Alerts</h2><p>${esc(perName(P0()))}, against the illustrative plan and last year. Rules are checked every time the numbers change. Brand and channel figures are illustrative.</p></div><div class="counts"><div><b class="bad-t">${cnt('open')}</b><span>Open</span></div><div><b>${cnt('ack')}</b><span>Acknowledged</span></div><div><b class="good-t">${cnt('closed')}</b><span>Closed</span></div></div></div>
    <div class="subtabs"><button data-at="feed" class="${state.alertTab==='feed'?'on':''}">This period</button><button data-at="rules" class="${state.alertTab==='rules'?'on':''}">Rules</button></div>`;
-  if(state.alertTab==='rules'){ const mopts=['real','util','prod','price','rev','segEbit','segMargin','staff','supStaff','ebit','pat','dso','lev','netDebt'];
+  if(state.alertTab==='rules'){ const mopts=['real','util','prod','price','rev','segEbitda','segMargin','commRate','consPS','supStaff','ebitda','pat','dso','netDebt'].filter(id=>N[id]);
     const custom=STORE.alerts.map(c=>{ const m=N[c.m]; return [`<b>${c.id}</b> ${esc(c.name)}`,`${esc(m.l)}, ${c.scope==='company'?'whole Group':'each brand and channel'}`,`${c.cond==='below'?'Below':'Above'} ${fvs(m.u,m.u==='pct'?c.val/100:c.val)}`,esc(c.owner||'Not set'),`<button class="del" data-dela="${c.id}">Delete</button>`]; });
     return h+`<div class="box"><div class="box-h"><h3>Rules</h3><button class="btn pri" id="alNew">New rule</button></div>
      <div class="form" id="alForm" hidden><label>Name<input id="naName" placeholder="For example: Utilisation under 78%"></label><label>Number<select id="naM">${mopts.map(id=>`<option value="${id}">${esc(N[id].l)}</option>`).join('')}</select></label>
       <label>Check<select id="naScope"><option value="row">Each brand and channel</option><option value="company">Whole Group</option></select></label><label>Flag when<select id="naCond"><option value="below">Falls below</option><option value="above">Rises above</option></select></label>
       <label>Limit <span id="naUnit" style="color:var(--mute)"></span><input id="naVal" type="number" step="any" placeholder="78"></label><label>Owner<input id="naOwner" placeholder="For example: Lab managers"></label>
       <div style="display:flex;gap:8px;align-items:end"><button class="btn pri" id="naSave">Save rule</button><button class="btn" id="naCancel">Cancel</button></div></div>
-     ${tableHTML(['Rule','Looks at','Flags when','Owner','Who hears'],RULES.map(r=>[`<b>${r[0]}</b> ${r[1]}`,r[2],r[3],r[4],r[5]]).concat(custom))}</div>`; }
+     <div class="rules-t">${tableHTML(['Rule','Looks at','Flags when','Owner','Who hears'],RULES.map(r=>[`<b>${r[0]}</b> ${r[1]}`,r[2],r[3],r[4],r[5]]).concat(custom))}</div></div>`; }
   h+=`<div class="pill-f">${[['all','All'],['open','Open'],['ack','Acknowledged'],['closed','Closed']].map(([k,l])=>`<button data-af="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>
    <div class="al-grid"><div class="al-list">${list.map(a=>`<div class="al-card ${a.id===state.alertSel?'on':''}" data-as="${a.id}" tabindex="0" role="button"><span class="dot ${a.status==='ack'?'amber':a.status==='closed'?'grey':''}"></span><div><div class="rule"><span class="tag">${a.id}</span>${esc(a.rule)}</div><div class="tt">${esc(a.title)}</div><div class="tags"><span style="color:var(--mute)">${esc(a.owner)}</span>${stTag(a)}</div></div>${impHTML(a)}</div>`).join('')||'<div class="empty">No alerts in this group.</div>'}</div>`;
   if(sel) h+=`<div class="al-detail"><div class="tags"><span class="tag">${sel.id}</span><b>${esc(sel.rule)}</b></div><h3>${esc(sel.title)}</h3><div class="tags">${stTag(sel)}<span style="color:var(--mute)">Owner: ${esc(sel.owner)}</span></div>
@@ -1452,10 +1677,10 @@ function viewOv(){ const P=PER_BY.H1FY27, Y={s:6,e:11}; const S=vals({},P,'actua
    <div class="eq"><button class="t" data-tree="samples"><b>${num(S.samplesK/1e3,1)}M</b><span>pieces sold</span></button><span class="o">×</span><button class="t" data-tree="price"><b>${ad(S.price,0)}</b><span>list price per piece</span></button><span class="o">×</span><button class="t" data-tree="real"><b>${num(S.real*100,1)}%</b><span>share of tag price kept</span></button><span class="o">=</span><button class="t tot" data-tree="rev"><b>${am(S.rev)}</b><span>revenue</span></button></div></div></section>`;
   h+=`<section class="ov-sec"><div><h3>Where each rupee goes</h3><p class="side-note">H1 FY27. Lease rent for long-term stores sits in depreciation and finance cost under Ind AS.</p></div><div>${walkHTML(S)}</div></section>`;
   { const R=rcaChain(P); const [z,st,c]=R.steps;
-    h+=`<section class="ov-sec"><div><h3>Find the cause</h3><p class="side-note">Any gap in the tree can be traced to a region, state, city and store, and to the products behind it. Example on placeholder location data.</p></div><div>
+    h+=`<section class="ov-sec"><div><h3>Root Cause Analysis</h3><p class="side-note">Any gap in the tree can be traced to a region, state, city and store, and to the products behind it. Example on placeholder location data.</p></div><div>
      <div class="chain">${R.steps.map(x=>`<div class="ch-step"><span>${esc(x.k.l)}</span><b class="${x.g<0?'bad-t':'good-t'}">${x.g>=0?'+':MINUS}${num(Math.abs(x.g)*100,1)}%</b><small>vs ${R.cw}</small></div>`).join('<span class="ch-arr">›</span>')}<span class="ch-arr">›</span><div class="ch-step"><span>${R.weak} of ${R.nStores} stores</span><b class="bad-t">${MINUS}${num(Math.abs(R.avg)*100,0)}%</b><small>vs ${R.cw}, on average</small></div></div>
      <p class="para" style="margin-top:12px">${esc(z.k.l)} is the region furthest below ${R.cw} in H1 FY27. Within it, ${esc(st.k.l)} is the weakest state, and within that, ${esc(c.k.l)}. ${R.weak} of its ${R.nStores} stores are more than 35% below ${R.cw}; their store P&Ls show fewer pieces sold and deeper discounts.</p>
-     <p class="para"><button class="linkb" id="goDD">Trace it in Find the cause</button></p></div></section>`; }
+     <p class="para"><button class="linkb" id="goDD">Trace it in Root Cause Analysis</button></p></div></section>`; }
   const imp=levImpacts(P); const prof=imp.filter(x=>Math.abs(x.dPat)>=0.3).sort((a,b)=>b.dPat-a.dPat).slice(0,9); const cash=imp.filter(x=>x.l.k!=='fxo'&&Math.abs(x.dPat)<0.3&&x.dNd<-0.3).sort((a,b)=>a.dNd-b.dNd).slice(0,4);
   const row=x=>`<tr class="click" data-tree="${x.l.node}"><td><b>${esc(x.l.l)}</b></td><td>${esc(x.l.move||'')}<div class="lv-what">Today: ${x.l.k==='owc'?'stock worth 108 days of sales':x.l.k==='real'?'about ₹'+num(vals({},P,'actual').real*100,0)+' of every ₹100':(['aud','aud2'].includes(N[x.l.node].u)? ad(N[x.l.node].v(vals({},P,'actual')),0):levNow(x.l))}</div></td><td class="${x.dPat>=0?'good-t':'bad-t'}">${Math.abs(x.dPat)<0.05?'No change':(x.dPat>=0?'+':MINUS)+am(Math.abs(x.dPat),1)}</td><td class="${x.dNd<=0?'good-t':'bad-t'}">${Math.abs(x.dNd)<0.05?'No change':am(Math.abs(x.dNd),1)+(x.dNd<0?' lower':' higher')}</td></tr>`;
   const head=`<thead><tr><th>Lever</th><th>Change tested</th><th>Net profit</th><th>Net debt</th></tr></thead>`;
@@ -1490,7 +1715,7 @@ function bindOv(){ const gd=$('#goDD'); if(gd) gd.onclick=()=>{ const R=rcaChain
   const g=$('#goTree'); if(g) g.onclick=()=>{ state.view='tree'; state.tab='pat'; state.per='H1FY27'; renderAll(); window.scrollTo(0,0); }; }
 
 // ---------- render ----------
-// ---------- Find the cause: drill by place and by product ----------
+// ---------- Root Cause Analysis: drill by place and by product ----------
 function cmpV(L2,P){ const b=vals(L2,P,'budget'); if(b) return b; const q=shiftP(P,12); return q? vals(L2,q,'actual') : null; }
 function cmpWordDD(P){ return vals({},P,'budget')? 'plan' : 'last year'; }
 function pcsTxt(k){ const n=k*1000; return n>=1e6? num(n/1e6,2)+'M' : n>=1e4? num(n/1e3,0)+'k' : num(n,0); }
@@ -1500,7 +1725,7 @@ function salesPsf(a,st,P){ return a.rev*1e7/st.sqft/(P.e-P.s+1); }
 function crumbs(id){ return locPath(id).map((n,i,arr)=>i===arr.length-1? `<b>${esc(n.lvl==='store'?locName(n.id):n.l)}</b>` : `<button class="linkb" data-loc="${n.id}">${esc(n.l)}</button>`).join(' <span class="mute">›</span> '); }
 function viewDD(){ const P=P0(), pn=perName(P), L=state.L, cur=LOC[L.loc||'all'], cw=cmpWordDD(P);
   const base={...L}; const A=vals(base,P,'actual'), B=cmpV(base,P);
-  let h=`<div class="ph"><h2>Find the cause</h2><p>${esc(P.long)}. Pick a place to see where revenue and profit fall short of ${cw}, down to the store, then see which products sell at full price and which need a discount. Use the filters above to narrow by brand, channel or category.</p></div>`;
+  let h=`<div class="ph"><h2>Root Cause Analysis</h2><p>${esc(P.long)}. Pick a place to see where revenue and profit fall short of ${cw}, down to the store, then see which products sell at full price and which need a discount. Use the filters above to narrow by brand, channel or category.</p></div>`;
   h+=`<div class="box"><div class="crumbs">${crumbs(cur.id)}</div>`;
   if(A&&B) h+=`<p class="para" style="margin:10px 0 0"><b>${esc(cur.lvl==='store'?locName(cur.id):cur.l)}</b>${lensText()&&cur.id==='all'?` (${esc(lensText())})`:''}: revenue ${am(A.rev)} against ${am(B.rev)} in ${cw} (${pctTxt(A.rev,B.rev)}); brand EBITDA margin ${num(A.segEbitdaM*100,1)}% against ${num(B.segEbitdaM*100,1)}%.</p>`;
   h+=`<p class="para" style="margin-top:10px"><button class="linkb" id="ddTree">Open this in the value tree</button></p></div>`;
@@ -1576,10 +1801,110 @@ function rcaChain(P){ const cw=cmpWordDD(P); let n=ROOT; const steps=[];
   const sts=city.kids.map(s=>{ const a=vals({loc:s.id},P,'actual'), b=cmpV({loc:s.id},P); return {s,g:b?a.rev/b.rev-1:0}; }).sort((x,y)=>x.g-y.g);
   const weak=sts.filter(x=>x.g<-.35); const avg=weak.length? weak.reduce((x,y)=>x+y.g,0)/weak.length : 0; return {steps,city,cw,weak:weak.length,avg,nStores:city.kids.length}; }
 
+// ---------- Alternative layout: morning brief, margin ladder, channel pages (Parag-style) ----------
+const ALT=document.documentElement.dataset.alt==='1';
+const PERSONAS={md:['Managing Director','Leadership view'],cfo:['CFO office','Finance and cash'],cbo:['Chief Business Officer','Sales and channels'],ecom:['Online lead','Online B2C and B2B'],src:['Sourcing head','Buying and stock']};
+const OWNER_P={md:null,cfo:['CFO','Channel heads'],cbo:['Merchandising','Channel heads','CFO'],ecom:['Channel heads','Merchandising'],src:['Sourcing','Merchandising']};
+const UNITS=[['cr','₹ Cr'],['l','₹ L'],['pp','₹/piece'],['pct','% NR']];
+function corpOf(S){ if(S.corp!=null) return S.corp; const C=vals({},P0(),'actual'); return S.rev*C.corp/C.rev; }
+function ladder(S){ if(!S) return null; const corp=corpOf(S); const gm=S.rev-S.cons, contrib=gm-S.lab, chp=contrib-S.comm, brp=chp-corp, ebitda=brp-S.sup-S.site;
+  return {rev:S.rev,cons:S.cons,gm,lab:S.lab,contrib,comm:S.comm,chp,corp,brp,fixed:S.sup+S.site,ebitda,da:S.daAll,fin:S.fin,tax:S.tax,nci:S.nci,pat:S.valid&&S.valid.co?S.pat:null,pcs:S.samplesK*1000}; }
+function fu(v,Lr){ if(v==null||!isFinite(v)) return '–'; const u=state.unit||'cr';
+  if(u==='l') return (v<0?MINUS:'')+'₹'+num(Math.abs(v)*100,Math.abs(v)*100>=100?0:1)+' L';
+  if(u==='pp') return (v<0?MINUS:'')+'₹'+num(Math.abs(v)*1e7/Lr.pcs,0);
+  if(u==='pct') return (v<0?MINUS:'')+num(Math.abs(v)/Lr.rev*100,1)+'%';
+  return am(v); }
+function fud(d,Lr){ if(d==null) return ''; return (d>=0?'+':MINUS)+fu(Math.abs(d),Lr).replace(MINUS,''); }
+function gapRows(dim,P){ const L=state.L; let items;
+  if(dim==='reg') items=REGIONS.map(r=>[{...L,reg:r.k},RG_L[r.k]]);
+  else if(dim==='loc') items=LOC[L.loc||'all'].kids.filter(k=>k.lvl!=='store').map(k=>[{...L,loc:k.id},k.l]);
+  else if(dim==='st') items=STREAMS.map(s=>[{...L,st:s.k,div:s.d},s.l]);
+  else items=CATS.filter(c=>!L.st||CMIX[L.st][c.k]).map(c=>[{...L,cat:c.k},c.l]);
+  if(dim==='loc'&&!items.length) return [];
+  return items.map(([L2,l])=>{ const a=vals(L2,P,'actual'), b=cmpV(L2,P); return a&&b? {l,L2,a:a.rev,b:b.rev,g:a.rev-b.rev}:null; }).filter(Boolean).sort((x,y)=>x.g-y.g); }
+function landing(L){ const H1=vals(L,PER_BY.H1FY27,'actual'), H1y=vals(L,PER_BY.H1FY26,'actual'), H2y=vals(L,PER_BY.H2FY26,'actual'), B1=vals(L,PER_BY.H1FY27,'budget');
+  const gr=H1.rev/H1y.rev; const land=H1.rev+H2y.rev*gr; const plan=B1.rev+H2y.rev*1.13; return {land,plan,gr}; }
+function viewHome(){ const P=PER_BY.H1FY27; state.per='H1FY27'; const L=state.L, ps=state.persona||'md';
+  const A=vals(L,P,'actual'), B=cmpV(L,P), La=ladder(A), Lb=ladder(B); const rg=A.rev/B.rev-1, eg=La.ebitda/Lb.ebitda-1, gmA=La.gm/La.rev, gmB=Lb.gm/Lb.rev; const ld=landing(L);
+  const hl= rg<-.03? 'Sales are behind plan.' : (eg<-.05? 'Sales are close to plan, margin is not.' : 'Sales and margin are close to plan.');
+  const costs=[['cons','product cost'],['lab','store and logistics services'],['comm','channel commissions'],['corp','royalty and advertising'],['fixed','employees and store running costs']];
+  const worst=costs.map(([k,l])=>({l,d:(La[k]/La.rev-Lb[k]/Lb.rev)*La.rev})).sort((x,y)=>y.d-x.d)[0];
+  let h=`<section class="hero"><div class="when">H1 FY27, April to September 2026 · ${esc(PERSONAS[ps][0])}${lensText()?' · '+esc(lensText()):''}</div><h2>${hl}</h2>
+   <p>Net revenue ${am(A.rev)}, ${pctTxt(A.rev,B.rev)} against plan. Gross margin ${num(gmA*100,1)}% against ${num(gmB*100,1)}%. At the same growth in the second half, FY27 lands near ${am(ld.land)} against a plan of ${am(ld.plan)}.${worst.d>0?` ${cap1(worst.l)} running above plan as a share of sales is the main drag on margin.`:''}</p></section>`;
+  const K={md:[['Net revenue',am(A.rev),pctTxt(A.rev,B.rev)+' vs plan',A.rev<B.rev],['FY27 landing estimate',am(ld.land),`plan ${am(ld.plan)}`,ld.land<ld.plan],['EBITDA',am(La.ebitda),`${num(La.ebitda/La.rev*100,1)}% vs ${num(Lb.ebitda/Lb.rev*100,1)}% plan`,La.ebitda<Lb.ebitda],['Gross margin',num(gmA*100,1)+'%',`plan ${num(gmB*100,1)}%`,gmA<gmB],['Channel commissions',num(A.commRate*100,1)+'%',`of revenue · plan ${num(B.commRate*100,1)}%`,A.commRate>B.commRate],['Pieces sold',pcsTxt(A.samplesK),pctTxt(A.samplesK,B.samplesK)+' vs plan',A.samplesK<B.samplesK]]};
+  K.cfo=[K.md[2],K.md[1],['Net debt','₹583 Cr','₹467 Cr in March (reported)',true],['Inventory days','108 d','96 d a year earlier (reported)',true],['Receivable days','49 d','54 d in March (reported)',false],K.md[0]];
+  K.cbo=[K.md[0],K.md[5],['Share of tag price kept',num(A.real*100,1)+'%',`plan ${num(B.real*100,1)}%`,A.real<B.real],K.md[4],K.md[1],K.md[3]];
+  K.ecom=(()=>{ const o=vals({...L,reg:'ob'},P,'actual'),ob=cmpV({...L,reg:'ob'},P),w=vals({...L,reg:'b2b'},P,'actual'),wb=cmpV({...L,reg:'b2b'},P); return [['Online B2C revenue',am(o.rev),pctTxt(o.rev,ob.rev)+' vs plan',o.rev<ob.rev],['Online B2C commission',num(o.commRate*100,1)+'%','of its revenue',o.commRate>ob.commRate],['Online B2C tag price kept',num(o.real*100,1)+'%',`plan ${num(ob.real*100,1)}%`,o.real<ob.real],['Online B2B and others',am(w.rev),pctTxt(w.rev,wb.rev)+' vs plan',w.rev<wb.rev],K.md[0],K.md[2]]; })();
+  K.src=[['Product cost',am(A.cons),`${num(A.cons/A.rev*100,1)}% of revenue`,A.cons/A.rev>B.cons/B.rev],['Cost to buy each piece','₹'+num(A.consPS*1e7/1e7*1,0),`plan ₹${num(B.consPS,0)}`,A.consPS>B.consPS],['Gross margin',num(gmA*100,1)+'%',`plan ${num(gmB*100,1)}%`,gmA<gmB],['Inventory days','108 d','96 d a year earlier (reported)',true],['Share of stock sold',num(A.util*100,0)+'%','estimate',false],K.md[0]];
+  h+=`<div class="kgrid">${K[ps].map(([l,v,s,bad])=>`<div class="kc"><span>${l}</span><b>${v}</b><small class="${bad?'bad-t':'good-t'}">${s}</small></div>`).join('')}</div>`;
+  const gd=state.gapDim||'reg'; const rows=gapRows(gd,P); const tot=rows.reduce((x,y)=>x+y.g,0); const mx=Math.max(...rows.map(r=>Math.abs(r.g)),1e-6);
+  h+=`<div class="two"><div class="box"><div class="box-h"><div><h3>Where the gap is</h3><div class="sub">Net revenue, gap to plan, H1 FY27</div></div></div><div class="splits">${[['reg','Channel'],['loc','Region'],['st','Brand'],['cat','Category']].map(([k,l])=>`<button data-gd="${k}" class="${gd===k?'on':''}">${l}</button>`).join('')}</div>
+   <div class="gbars">${rows.map((r,i)=>`<div class="gb click" data-gi="${i}"><span>${esc(r.l)} <small class="${r.g<0?'bad-t':'good-t'}">${pctTxt(r.a,r.b)}</small></span><i><em class="${r.g<0?'neg':'pos'}" style="width:${Math.abs(r.g)/mx*100}%"></em></i><b class="${r.g<0?'bad-t':'good-t'}">${r.g>=0?'+':MINUS}${am(Math.abs(r.g))}</b></div>`).join('')}</div>
+   <p class="hint">${rows.length} rows. Sum of rows = ${tot>=0?'+':MINUS}${am(Math.abs(tot))} = ${lensText()||'company'} gap to plan ✓. Click a row to filter.</p></div>`;
+  const al=alertsFor().filter(a=>!OWNER_P[ps]||OWNER_P[ps].includes(a.owner)).slice(0,4); const stake=al.reduce((x,y)=>x+Math.abs(y.imp||0),0);
+  h+=`<div class="box"><div class="box-h"><div><h3>Needs action <span class="badge2">${al.length}</span></h3><div class="sub">${am(stake)} at stake</div></div></div>${al.map(a=>`<div class="acard click" data-al="${a.id}"><b>${esc(a.title)}</b><span>${esc(a.what)}</span><small>${esc(a.owner)} · ${esc(a.rule)}</small></div>`).join('')||'<p class="para">Nothing open for this role.</p>'}<p class="para"><button class="linkb" id="allAl">All alerts</button></p></div></div>`;
+  const best=rows.slice().sort((x,y)=>y.g-x.g)[0];
+  h+=`<div class="two"><div class="box"><div class="box-h"><div><h3>Cash</h3><div class="sub">Reported, September 2026</div></div></div><div class="kgrid k3"><div class="kc"><span>Inventory days</span><b>108 d</b><small class="bad-t">96 d a year earlier</small></div><div class="kc"><span>Receivable days</span><b>49 d</b><small class="good-t">56 d a year earlier</small></div><div class="kc"><span>Net debt</span><b>₹583 Cr</b><small class="bad-t">₹467 Cr in March</small></div></div></div>
+   <div class="box"><div class="box-h"><div><h3>Mix and peers</h3><div class="sub">Channel mix Q2 FY27 and EBITDA margin FY26, reported</div></div></div>
+   <div class="mixrow">${[['Retail',40],['Online B2C',13],['Wholesale',33],['B2B and others',14]].map(([l,v])=>`<div><span>${l}</span><i style="width:${v*2}%"></i><b>${v}%</b></div>`).join('')}</div>
+   <div class="mixrow">${[['Arvind Fashions',13.4],['Aditya Birla Lifestyle Brands',17.0],['Trent',18.5]].map(([l,v])=>`<div><span>${l}</span><i style="width:${v*3}%"></i><b>${v}%</b></div>`).join('')}</div>
+   <p class="hint">Company filings. Trent standalone; margins before other income, Ind AS.</p>${best&&best.g>0?`<p class="para"><b>One good item.</b> ${esc(best.l)} is ahead of plan, ${am(best.a)} against ${am(best.b)}.</p>`:''}</div></div>`;
+  h+=`<p class="deck-note">Totals tie to AFL’s reported results. Channel, brand, region, category and store splits are sample data until AFL’s own data is connected.</p>`;
+  state._gapRows=rows; return h; }
+function bindHome(){ const pg=$('#page'); pg.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{ state.gapDim=b.dataset.gd; renderAll(); });
+  pg.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{ const r=state._gapRows[+b.dataset.gi]; state.L={...EMPTY_L(),...r.L2}; renderAll(); });
+  pg.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{ state.alertSel=b.dataset.al; state.view='al'; renderAll(); window.scrollTo(0,0); });
+  const aa=$('#allAl'); if(aa) aa.onclick=()=>{ state.view='al'; renderAll(); }; }
+const LAD=[['rev','Net revenue','rev',null],['gm','Gross margin','grossM','cons','Product cost','cons'],['contrib','Contribution',null,'lab','Store and logistics services','labStaff'],['chp','Channel profit',null,'comm','Channel commissions','comm'],['brp','Brand profit',null,'corp','Royalty and advertising','corp'],['ebitda','EBITDA','ebitda','fixed','Employees and store running costs','supStaff']];
+function viewLadder(){ const P=P0(), L=state.L; const A=vals(L,P,'actual'), B=cmpOf(L,P); const La=ladder(A), Lb=ladder(B); const co=A.valid.co;
+  const top=co? 'pat':'ebitda'; const gapTop=Lb? La[top]-Lb[top] : null;
+  const card=(k,l,node,cost)=>{ const v=La[k], b=Lb?Lb[k]:null; const d=b!=null? (cost? -(v-b) : v-b) : null; const share=gapTop&&d!=null? d/gapTop*100 : null;
+    const ext= state.cmp==='budget'? (share!=null&&isFinite(share)?num(share,0)+'% of gap':'') : (b?pctTxt(v,b):''); return `<div class="lc ${cost?'cost':''} ${d!=null&&d<0?'worse':'better'} ${state.gapPath&&state.gapPath.includes(k)?'path':''} click" data-ln="${node||''}"><span>${l}</span><b>${fu(v,La)}</b><small>${d!=null?(Math.abs(d)<0.005?'<em>on plan</em>':`<em class="${d<0?'bad-t':'good-t'}">${fud(cost?-(v-b):v-b,La)}</em> ${ext}`):''}</small></div>`; };
+  let h=`<div class="ph"><h2>The margin ladder</h2><p>${esc(P.long)}, against ${esc(cmpWord())}. Every rupee of revenue walks down to ${co?'net profit':'EBITDA'}; each cost comes off at the level where it is known. Brand, channel, place and category are filters on the same ladder.</p></div>
+   <div class="box"><div class="ladtools"><div class="splits">${UNITS.map(([k,l])=>`<button data-u="${k}" class="${(state.unit||'cr')===k?'on':''}">${l}</button>`).join('')}</div><button class="btn" id="gapPath">${state.gapPath?'Clear path':'Biggest gap path'}</button></div><div class="ladder">`;
+  for(const [k,l,node,ck,cl,cnode] of LAD){ h+=`<div class="lcol">${card(k,l,node,false)}${ck?card(ck,cl,cnode,true):''}</div>`; }
+  if(co){ h+=`<div class="lcol">${card('pat','Net profit to AFL','pat',false)}<div class="lstack">${card('da','Depreciation','da',true)}${card('fin','Interest','fin',true)}${card('tax','Tax','tax',true)}${card('nci','Partners’ share','nci',true)}</div></div>`; }
+  h+=`</div><p class="hint">Read left to right. Green is better than ${esc(cmpWord())}, red is worse.${state.cmp==='budget'?` “% of gap” is each box’s share of the ${co?'net profit':'EBITDA'} gap to plan.`:' Switch the comparison to Plan to see each box’s share of the gap.'} Click a box for its break up and drivers.${co?'':' Depreciation, interest and tax are held for the company only.'}</p>`;
+  const chk=REGIONS.reduce((x,r)=>x+(vals({...L,reg:r.k},P,'actual')||{rev:0}).rev,0);
+  h+=`<p class="hint">✓ Four channels sum to ${lensText()||'company'} · net revenue ${am(chk)}</p></div>`;
+  return h; }
+function bindLadder(){ const pg=$('#page'); pg.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ state.unit=b.dataset.u; renderAll(); });
+  pg.querySelectorAll('[data-ln]').forEach(b=>b.onclick=()=>{ const n=b.dataset.ln; if(n&&N[n]) openNode(n); });
+  const g=$('#gapPath'); if(g) g.onclick=()=>{ if(state.gapPath){ state.gapPath=null; renderAll(); return; } const P=P0(); const La=ladder(vals(state.L,P,'actual')), Lb=ladder(cmpOf(state.L,P)); if(!Lb) return;
+    const c=[['rev',La.rev-Lb.rev],['cons',-(La.cons-Lb.cons)],['lab',-(La.lab-Lb.lab)],['comm',-(La.comm-Lb.comm)],['corp',-(La.corp-Lb.corp)],['fixed',-(La.fixed-Lb.fixed)]].sort((x,y)=>x[1]-y[1])[0][0];
+    const order=['rev','cons','gm','lab','contrib','comm','chp','corp','brp','fixed','ebitda','pat']; const i=order.indexOf(c); state.gapPath=order.slice(i).filter(k=>!['cons','lab','comm','corp','fixed','rev'].includes(k)||k===c); renderAll(); }; }
+const CH_INFO={rt:{t:'Retail stores',sub:'AFL’s own and franchised brand stores',drv:'Stores × sq. ft. per store × sales per sq. ft. a month',off:'Franchise commission, store staff, store running costs and rent',watch:'Stores below plan, full-price share, sales per sq. ft.'},
+ ob:{t:'Online B2C',sub:'Brand websites and marketplace storefronts selling to shoppers',drv:'Pieces × tag price × share of tag price kept',off:'Marketplace commission, returns and delivery, discounts',watch:'Discount depth, returns, commission rate'},
+ wh:{t:'Wholesale',sub:'Multi-brand outlets and department stores',drv:'Pieces × tag price × share kept after partner margin',off:'Partner margin, commission and freight',watch:'Partner stock, unsold returns, days to get paid'},
+ b2b:{t:'Online B2B and others',sub:'Marketplaces buying stock outright, and other channels',drv:'Pieces × tag price × share kept',off:'Trade margin and logistics',watch:'Stock sitting with partners, payment days'}};
+function viewChannel(ch){ const P=P0(), I=CH_INFO[ch]; const L={...state.L,reg:ch}; const A=vals(L,P,'actual'), B=cmpV(L,P), C=vals({...state.L},P,'actual'); const La=ladder(A), Lb=B?ladder(B):null; const ld=landing(L);
+  let h=`<div class="ph"><div class="when">Channel · ${REGIONS.findIndex(r=>r.k===ch)+1} of 4</div><h2>${I.t}</h2><p>${I.sub}. Totals tie to the tree; brand, store and partner splits below are sample.</p></div>
+   <div class="kgrid">${[['Net revenue',am(A.rev),B?pctTxt(A.rev,B.rev)+' vs plan':'',B&&A.rev<B.rev],['Gross margin',num(La.gm/La.rev*100,1)+'%',Lb?`plan ${num(Lb.gm/Lb.rev*100,1)}%`:'',Lb&&La.gm/La.rev<Lb.gm/Lb.rev],['Channel profit',am(La.chp),`${num(La.chp/La.rev*100,1)}% of revenue`,Lb&&La.chp<Lb.chp],['Share of company',num(A.rev/C.rev*100,1)+'%',`of ${am(C.rev)}`,false],['FY27 landing estimate',am(ld.land),`plan ${am(ld.plan)}`,ld.land<ld.plan]].map(([l,v,s,bad])=>`<div class="kc"><span>${l}</span><b>${v}</b><small class="${bad?'bad-t':'good-t'}">${s}</small></div>`).join('')}</div>
+   <div class="kgrid k3"><div class="kc"><span>Sales are driven by</span><b class="sm">${I.drv}</b></div><div class="kc"><span>What comes off</span><b class="sm">${I.off}</b></div><div class="kc"><span>What to watch weekly</span><b class="sm">${I.watch}</b></div></div>`;
+  h+=`<div class="box"><div class="box-h"><div><h3>Brands in ${I.t.toLowerCase()}</h3><div class="sub">Brands add up to the channel: ${am(A.rev)} against ${B?am(B.rev):'–'} plan. Click one to filter.</div></div></div><div class="bcards">${STREAMS.map(s=>{ const a=vals({...L,st:s.k,div:s.d},P,'actual'), b=cmpV({...L,st:s.k,div:s.d},P); const la=ladder(a); return `<div class="bc click" data-bst="${s.k}"><span>${s.l} <em>${num(a.rev/A.rev*100,0)}%</em></span><b>${am(a.rev)}</b><small class="${b&&a.rev<b.rev?'bad-t':'good-t'}">${b?pctTxt(a.rev,b.rev)+' vs plan':''}</small><small>Gross margin ${num(la.gm/la.rev*100,1)}% · channel profit ${am(la.chp)}</small></div>`; }).join('')}</div></div>`;
+  const walk=[['Value at tag price',A.owed],['Discounts and partner margin',-(A.owed-A.rev)],['Net revenue',A.rev,1],['Product cost',-A.cons],['Gross margin',La.gm,1],['Store and logistics services',-A.lab],['Contribution',La.contrib,1],['Channel commissions',-A.comm],['Channel profit',La.chp,1]]; const mx=A.owed;
+  h+=`<div class="box"><div class="box-h"><div><h3>Value at tag price to channel profit</h3><div class="sub">₹ Cr, ${esc(perName(P))}</div></div></div><div class="walk">${(()=>{ let run=0; return walk.map(([l,v,tot])=>{ let left,w; if(tot||run===0){ left=0; w=v; run=v; } else { left=Math.min(run,run+v); w=Math.abs(v); run+=v; } return `<div class="wl ${tot?'tot':''}">${l}</div><div class="wb"><div style="left:${left/mx*100}%;width:${Math.max(.4,w/mx*100)}%;background:${tot||l==='Value at tag price'?'var(--tot)':'var(--bad)'}"></div></div><div class="wv">${am(v)}</div>`; }).join(''); })()}</div></div>`;
+  if(ch==='rt'){ const sts=SHOPS.filter(s=>(!state.L.st||s.brand===state.L.st)&&(!state.L.loc||locPath(s.id).some(n=>n.id===state.L.loc))).map(s=>{ const a=vals({loc:s.id},P,'actual'), b=cmpV({loc:s.id},P); if(!a||!a.rev) return null; const fp=fullPrice(a.real,'rt').fs, g=b?a.rev/b.rev-1:0, psf=salesPsf(a,s,P);
+      const hs=Math.round(Math.max(0,Math.min(100,50+g*150))*.4+Math.max(0,Math.min(100,(fp-.3)/.5*100))*.3+Math.max(0,Math.min(100,psf/12))*.3); return {s,a,g,fp,psf,hs}; }).filter(Boolean);
+    const grp=[['Healthy',x=>x.hs>=60],['Watch',x=>x.hs>=40&&x.hs<60],['At risk',x=>x.hs<40]];
+    h+=`<div class="box"><div class="box-h"><div><h3>Store health</h3><div class="sub">${sts.length} stores. Health weights: sales against plan 40%, full-price share 30%, sales per sq. ft. 30%. Sample data.</div></div></div><div class="kgrid k3">${grp.map(([l,f])=>{ const g=sts.filter(f); const w=g.slice().sort((x,y)=>x.hs-y.hs).slice(0,2); return `<div class="kc"><span>${l}</span><b>${g.length}</b><small>${am(g.reduce((x,y)=>x+y.a.rev,0))}</small>${w.map(x=>`<small class="click" data-loc2="${x.s.id}">${esc(x.s.l)} · ${esc(ST_L[x.s.brand])} · health ${x.hs}</small>`).join('')}</div>`; }).join('')}</div>
+     <div class="tw"><table class="t dd"><thead><tr><th>Store</th><th>Brand</th><th>Health</th><th>Revenue</th><th>Gap to plan</th><th>Sold at full price</th><th>Sales per sq. ft. a month</th></tr></thead><tbody>${sts.sort((x,y)=>x.hs-y.hs).slice(0,12).map(x=>`<tr class="click" data-loc2="${x.s.id}"><td><b>${esc(x.s.l)}</b></td><td>${esc(ST_L[x.s.brand])}</td><td>${x.hs}</td><td>${am(x.a.rev)}</td><td class="${x.g<0?'bad-t':'good-t'}">${(x.g>=0?'+':MINUS)+num(Math.abs(x.g)*100,1)}%</td><td>${num(x.fp*100,0)}%</td><td>₹${num(x.psf,0)}</td></tr>`).join('')}</tbody></table></div><p class="hint">The 12 weakest stores. Click one to open it in Root Cause Analysis.</p></div>`; }
+  h+=`<p class="deck-note">Channel totals tie to the tree and to AFL’s reported company totals. Brand, store and partner splits are sample data.</p>`; return h; }
+function bindChannel(){ const pg=$('#page'); pg.querySelectorAll('[data-bst]').forEach(b=>b.onclick=()=>{ state.L.st=b.dataset.bst; state.L.div=STREAM_BY[state.L.st].d; renderAll(); });
+  pg.querySelectorAll('[data-loc2]').forEach(b=>b.onclick=()=>{ state.L={...EMPTY_L(),loc:b.dataset.loc2}; state.view='dd'; renderAll(); window.scrollTo(0,0); }); }
+
+
+// ---- title case for page headings, menu, tabs, labels and table headers ----
+const TC_SEL='.ph h2,.panel-h h2,.box h3,.ov-sec h3,h4,.h4,th,.nav .lab,.tabs button,.subtabs button,.splits button,.seg button,.sel label,.stat .sl,.trend-h';
+function applyTitleCase(){ document.querySelectorAll(TC_SEL).forEach(el=>{ if(el.closest('.headline,.a-b td,.drawer .dh-sub')) return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const t=n.nodeValue; if(!/[a-z]/.test(t)||/\d/.test(t)||t.length>60) continue; if(n.parentElement.closest('small,em')) continue; const nt=titleCase(t); if(nt!==t) n.nodeValue=nt; } }); }
+let _tcBusy=false; new MutationObserver(()=>{ if(_tcBusy) return; _tcBusy=true; requestAnimationFrame(()=>{ applyTitleCase(); _tcBusy=false; }); }).observe(document.body,{childList:true,subtree:true,characterData:false});
 function renderPage(){ const p=$('#page'); const v=state.view;
   if(v==='ov'){ p.innerHTML=viewOv(); bindOv(); }
   else if(v==='tree'){ p.innerHTML=viewTree(); bindTreeView(); }
   else if(v==='dd'){ p.innerHTML=viewDD(); bindDD(); }
+  else if(v==='home'){ p.innerHTML=viewHome(); bindHome(); }
+  else if(v==='lad'){ p.innerHTML=viewLadder(); bindLadder(); }
+  else if(v.startsWith('ch-')){ p.innerHTML=viewChannel(v.slice(3)); bindChannel(); }
   else if(v==='sc'){ p.innerHTML=viewSc(); bindSc(); }
   else if(v==='rp'){ p.innerHTML=viewRp(); bindRp(); }
   else if(v==='ask'){ p.innerHTML=viewAsk(); bindAsk(); }
@@ -1597,3 +1922,5 @@ renderAll();
 </script>
 </body>
 </html>
+
+</body></html>
