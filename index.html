@@ -961,10 +961,10 @@ const ICONS={home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>
  ask:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg>',
  al:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>'};
 function renderNav(){ const al=alertsFor().filter(a=>a.status==='open'||a.status==='esc').length;
-  if(ALT){ const grp=[['',[['home','Home'],['lad','Margin ladder'],['tree','Value Tree'],['dd','Root Cause Analysis']]],['Channels',[['ch-rt','Retail stores'],['ch-ob','Online B2C'],['ch-wh','Wholesale'],['ch-b2b','B2B and others']]],['Act',[['sc','Scenarios'],['rp','Reports'],['ask','Ask'],['al','Alerts']]]];
+  if(ALT){ const grp=[['',[['home','Home'],['lad','Margin ladder'],['tree','Value Tree'],['dd','Root Cause Analysis']]],['Channels',[['ch-rt','Retail stores'],['ch-ob','Online B2C'],['ch-wh','Wholesale'],['ch-b2b','B2B and others']]],['Act',[['sc','Scenarios'],['rp','Reports'],['ask','Talk to Data'],['al','Alerts']]]];
     $('#nav').innerHTML=grp.map(([g,items])=>(g?`<div class="navg">${g}</div>`:'')+items.map(([k,l])=>`<button class="${state.view===k?'on':''}" data-v="${k}">${ICONS[k]||ICONS[k.startsWith('ch-')?'ov':'tree']||''}<span class="lab">${l}</span>${k==='al'&&al?`<span class="badge">${al}</span>`:''}</button>`).join('')).join('');
   } else {
-  $('#nav').innerHTML=[['ov','Overview'],['tree','Value Tree'],['dd','Root Cause Analysis'],['sc','Scenarios'],['rp','Reports'],['ask','Ask'],['al','Alerts']].map(([k,l])=>`<button class="${state.view===k?'on':''}" data-v="${k}">${ICONS[k]}<span class="lab">${l}</span>${k==='al'&&al?`<span class="badge">${al}</span>`:''}</button>`).join('');
+  $('#nav').innerHTML=[['ov','Overview'],['tree','Value Tree'],['dd','Root Cause Analysis'],['sc','Scenarios'],['rp','Reports'],['ask','Talk to Data'],['al','Alerts']].map(([k,l])=>`<button class="${state.view===k?'on':''}" data-v="${k}">${ICONS[k]}<span class="lab">${l}</span>${k==='al'&&al?`<span class="badge">${al}</span>`:''}</button>`).join('');
   }
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{ state.view=b.dataset.v; renderAll(); window.scrollTo(0,0); }); }
 function opt(v,l,cur){ return `<option value="${v}" ${cur===v?'selected':''}>${esc(l)}</option>`; }
@@ -1402,7 +1402,7 @@ function bindRp(){ const p=$('#page'); p.querySelectorAll('[data-rf]').forEach(b
   $('#rpNew').onclick=newReportForm; }
 
 // ---------- ask ----------
-const QUESTIONS=['How is Maharashtra performing?','How is the West zone performing?','How are the stores in Lucknow performing?','Which states are furthest below plan?','Worst 5 stores in Mumbai','Compare North and South','How is Arrow doing in Bengaluru?','Which cities sell the least at full price?','Which brands are behind plan in Maharashtra?','What are the best ways to grow the West zone?','How can we grow Mumbai?','What should we do to grow company-wide?','What is the best way to raise profit after tax by 5%?','How do we grow Tommy Hilfiger in the South?'];
+const QUESTIONS=['How is the West zone performing?','How is Maharashtra performing?','How are the stores in Lucknow performing?','How is Mumbai 04 doing?','Which are the top 5 stores?','Which styles are selling best?','Which categories sell the least at full price?','How is U.S. Polo doing in the South?','How is online doing?','What are the best ways to grow the West zone?','How can we grow Mumbai?','What is the best way to raise profit after tax by 5%?','How do we lift EBITDA margin by 1 point?'];
 const rchip=(id,l)=>`<span class="ref-chip" data-on="${id}">${esc(l||N[id].l)}</span>`;
 function findStream(ql){ return STREAMS.find(s=>ql.includes(s.l.toLowerCase())||(s.k==='uspa'&&/uspa|polo/.test(ql))||(s.k==='th'&&/tommy/.test(ql))||(s.k==='ck'&&/calvin|\bck\b/.test(ql))||(s.k==='fm'&&/flying/.test(ql))); }
 function findRegion(ql){ if(/retail|store|ebo/.test(ql)&&!/cost per/.test(ql)) return 'rt'; if(/online|e-?commerce|b2c/.test(ql)) return 'ob'; if(/wholesale|mbo|department/.test(ql)) return 'wh'; if(/b2b/.test(ql)) return 'b2b'; return null; }
@@ -1411,7 +1411,7 @@ const ESTN='<p class="hint">Company totals are AFL’s reported figures; brand a
 const ASK_ALIAS={'bangalore':'Bengaluru','bombay':'Mumbai','calcutta':'Kolkata','madras':'Chennai','cochin':'Kochi','delhi ncr':'New Delhi','ncr':'New Delhi','tamilnadu':'Tamil Nadu','orissa':'Odisha','mp':'Madhya Pradesh','up':'Uttar Pradesh'};
 const CAT_SYN={shirts:'shirt|shirts|formal shirt',polos:'polo|polos',tshirts:'t-shirt|t-shirts|tshirt|tshirts|tees|tee',denim:'denim|jeans',blazers:'blazer|blazers|suit|suits',adj:'footwear|shoes|sneakers|innerwear|accessories|accessory'};
 const ZONE_RE={N:'north|northern',W:'west|western',S:'south|southern',E:'east|eastern'};
-function askEntities(ql){ let t=' '+ql.replace(/[?.,!]/g,' ')+' '; const out=[]; const take=(re,ent)=>{ const m=t.match(re); if(!m) return false; out.push({...ent,pos:m.index}); t=t.slice(0,m.index)+' '.repeat(m[0].length)+t.slice(m.index+m[0].length); return true; };
+function askEntities(ql){ let t=' '+ql.replace(/\bu\.\s*s\.\s*/g,'us ').replace(/[?.,!]/g,' ')+' '; const out=[]; const take=(re,ent)=>{ const m=t.match(re); if(!m) return false; out.push({...ent,pos:m.index}); t=t.slice(0,m.index)+' '.repeat(m[0].length)+t.slice(m.index+m[0].length); return true; };
   for(const [a,b] of Object.entries(ASK_ALIAS)) t=t.replace(new RegExp('\\b'+a+'\\b','g'),b.toLowerCase());
   // stores: "<city> 04" or "store 04 in mumbai"
   for(const s of SHOPS){ const nm=s.l.toLowerCase(); const n=nm.split(' ').pop(); const city=nm.slice(0,nm.length-n.length-1); const re=new RegExp('\\b'+city+'\\s*(store\\s*)?(no\\.?\\s*)?0?'+(+n)+'\\b'); if(re.test(t)) take(re,{k:'loc',id:s.id,lvl:'store'}); }
@@ -1419,7 +1419,7 @@ function askEntities(ql){ let t=' '+ql.replace(/[?.,!]/g,' ')+' '; const out=[];
   for(const n of places){ const names=[n.l.toLowerCase()]; if(n.id==='s:PB') names.push('punjab'); for(const nm of names){ if(take(new RegExp('\\b'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b'),{k:'loc',id:n.id,lvl:n.lvl})) break; } }
   for(const [z,re] of Object.entries(ZONE_RE)) take(new RegExp('\\b('+re+')(\\s+(zone|region|india))?\\b'),{k:'loc',id:'z:'+z,lvl:'zone'});
   for(const s of STYLES){ const nm=s.l.toLowerCase(); if(t.includes(nm)) take(new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),{k:'sty',id:s.id}); }
-  for(const s of STREAMS){ const alts=[s.l.toLowerCase()]; if(s.k==='uspa') alts.push('us polo','uspa','polo assn'); if(s.k==='th') alts.push('tommy'); if(s.k==='ck') alts.push('ck','calvin'); if(s.k==='fm') alts.push('flying machine'); for(const a of alts){ if(take(new RegExp('(^|[^a-z])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])'),{k:'st',id:s.k})) break; } }
+  for(const s of STREAMS){ const alts=[s.l.toLowerCase()]; if(s.k==='uspa') alts.push('u.s. polo','u. s. polo','us polo','uspa','polo assn'); if(s.k==='th') alts.push('tommy'); if(s.k==='ck') alts.push('ck','calvin'); if(s.k==='fm') alts.push('flying machine'); for(const a of alts){ if(take(new RegExp('(^|[^a-z])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])'),{k:'st',id:s.k})) break; } }
   for(const c of CATS) take(new RegExp('\\b('+CAT_SYN[c.k]+')\\b'),{k:'cat',id:c.k});
   const CH={b2b:'online b2b|b2b|marketplaces?',rt:'retail|own stores|exclusive (brand )?(stores|outlets)',ob:'online b2c|e-?commerce|website|online',wh:'wholesale|mbos?|department stores?|multi-?brand'};
   for(const [k,re] of Object.entries(CH)) take(new RegExp('\\b('+re+')\\b'),{k:'reg',id:k});
@@ -1513,7 +1513,7 @@ function askGeo(q){ const ql=' '+q.toLowerCase()+' '; const ents=askEntities(ql)
     const where=scope&&scope.id!=='all'?` in ${scope.l}`:''; const filt=nm.filter(x=>!scope||x!==scope.l); const ctx=filt.length?` (${filt.join(', ')})`:'';
     const lvlName={store:'stores',city:'cities',state:'states',zone:'regions',brand:'brands',channel:'channels',cat:'categories',sty:'styles'}[level];
     const total=items.reduce((s,r)=>s+r.a.rev,0); const below=items.filter(r=>r.b&&r.a.rev<r.b.rev).length;
-    let h=`<p><b>${items.length} ${lvlName}${where}${ctx}</b> in ${pn}, with ${am(total)} of revenue. ${below} ${below===1?'is':'are'} below ${cw}.`;
+    let h=`<p><b>${num(items.length,0)} ${lvlName}${where}${ctx}</b> in ${pn}, with ${am(total)} of revenue. ${num(below,0)} ${below===1?'is':'are'} below ${cw}.`;
     const showBoth=!/\b(top|best|worst|weakest|bottom|lowest|highest|leading|strongest|under|below|behind|lagging)\w*/.test(ql)&&items.length>N*2;
     if(showBoth){ const asc=sorted.slice().sort((x,y)=>x.v-y.v); h+=` Weakest on ${ASK_MLAB[mm]}: <b>${esc(asc[0].lbl)}</b> (${fmtM(mm,asc[0].v)}); strongest: <b>${esc(asc[asc.length-1].lbl)}</b> (${fmtM(mm,asc[asc.length-1].v)}).</p>`;
       h+=`<div class="h4">Weakest ${N}</div>`+table(asc.slice(0,N),stdCols(level==='store'))+`<div class="h4" style="margin-top:10px">Strongest ${N}</div>`+table(asc.slice(-N).reverse(),stdCols(level==='store')); }
@@ -1533,7 +1533,7 @@ function askGeo(q){ const ql=' '+q.toLowerCase()+' '; const ents=askEntities(ql)
       const kids=n.lvl==='city'? n.kids.filter(s=>!L.st||s.brand===L.st).map(s=>metricsRow(locName(s.id),{...L,loc:s.id,st:s.brand,div:STREAM_BY[s.brand].d,reg:'rt'},true)).filter(Boolean) : n.kids.map(k=>metricsRow(k.l,{...L,loc:k.id})).filter(Boolean);
       kids.sort((x,y)=>(x.b?x.a.rev/x.b.rev:1)-(y.b?y.a.rev/y.b.rev:1));
       if(kids.length){ const below=kids.filter(x=>x.b&&x.a.rev<x.b.rev).length; const lab=n.lvl==='zone'?'states':n.lvl==='state'?'cities':'stores';
-        h+=`<p>${below} of its ${kids.length} ${kids.length===1?lab.replace(/ies$/,'y').replace(/s$/,''):lab} ${below===1?'is':'are'} below ${cw}. ${n.lvl==='city'?'Weakest stores':'Below it, from weakest'}:</p>`+table(kids.slice(0,n.lvl==='city'?5:8),stdCols(n.lvl==='city')); } }
+        h+=`<p>${below?below:'None'} of its ${kids.length} ${kids.length===1?lab.replace(/ies$/,'y').replace(/s$/,''):lab} ${below<=1?'is':'are'} below ${cw}. ${n.lvl==='city'?'Weakest stores':'Below it, from weakest'}:</p>`+table(kids.slice(0,n.lvl==='city'?5:8),stdCols(n.lvl==='city')); } }
     else if(!L.loc){ const kids=Object.values(LOC).filter(n=>n.lvl==='zone').map(z=>metricsRow(z.l,{...L,loc:z.id})).filter(Boolean).sort((x,y)=>(x.b?x.a.rev/x.b.rev:1)-(y.b?y.a.rev/y.b.rev:1));
       if(kids.length) h+=`<p>By region, from weakest:</p>`+table(kids,stdCols(false)); } }
   return h+`<p>${rcaBtn(L)}</p>`+ASK_NOTE; }
@@ -1616,7 +1616,7 @@ function trendBlock(id,L,label){ L=L||{}; const m=N[id]; const e=P0().e; const t
   return `<div class="trend"><div class="trend-h">${esc(label||m.l)}, last six months (monthly split estimated)</div><div class="tw"><table class="t"><thead><tr><th></th>${xs.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr><td>Estimate</td>${a.map(v=>`<td><b>${fvt(m.u,v)}</b></td>`).join('')}</tr></tbody></table></div></div>`; }
 function trendFor(q){ if(window._askGeoHit) return ''; const ql=q.toLowerCase(); if(/reported|cash|debt/.test(ql)) return ''; if(/commission/.test(ql)) return trendBlock('commRate'); if(/product|landed/.test(ql)) return trendBlock('consPS'); return trendBlock('rev'); }
 function viewAsk(){ const pn=perName(P0());
-  return `<div class="ask"><div class="ph"><h2>Ask</h2><p>Answers are built from the value tree for ${esc(pn)}. Underlined numbers open the box they come from.</p></div>
+  return `<div class="ask"><div class="ph"><h2>Talk to Data</h2><p>Answers are built from the value tree for ${esc(pn)}. Underlined numbers open the box they come from.</p></div>
    ${state.convo.length?'':`<div class="qs">${QUESTIONS.map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}
    <div class="convo">${state.convo.map(c=>`<div class="q-b">${esc(c.q)}</div><div class="a-b">${c.a}</div>`).join('')}</div>
    ${state.convo.length?`<div class="qs" style="margin-top:0">${QUESTIONS.filter(q=>!state.convo.find(c=>c.q===q)).slice(0,3).map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}
